@@ -9,7 +9,7 @@ import { localePath } from "@/i18n/locale";
 import { money } from "@/i18n/money";
 import { uiCopy } from "@/i18n/ui";
 import { api } from "@/lib/api";
-import { fireBrowserPurchase } from "@/lib/tracking";
+import { firePurchaseOnce } from "@/lib/confirm-order";
 import { UPSELL_SECONDS, formatClock } from "@/lib/utils";
 import { useCartStore } from "@/store/useCartStore";
 
@@ -56,23 +56,7 @@ export function UpsellCountdownModal() {
         upsell_price_mad: offer?.price_mad,
         purchase_event_id: active.eventId ?? undefined,
       });
-      fireBrowserPurchase({
-        eventId: done.event_id || active.eventId || "",
-        orderNumber: done.order_number,
-        totalMad: done.total_mad,
-        currency: done.currency,
-        items: done.items.map((i) => ({
-          slug: i.product_slug,
-          name: i.title_ar,
-          quantity: i.quantity * i.units,
-          price: i.price_mad,
-        })),
-      });
-      try {
-        sessionStorage.setItem(`kd_purchase_${done.id}`, "1");
-      } catch {
-        /* private mode */
-      }
+      firePurchaseOnce(done); // skips admin test orders
       mark(done);
       router.push(localePath(`/thank-you?order_id=${done.id}`, locale));
     } catch {

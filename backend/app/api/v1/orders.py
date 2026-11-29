@@ -107,7 +107,7 @@ async def get_order(order_id: uuid.UUID):
         currency=snap.currency,
         upsell_added=snap.upsell_added,
         items=_items_out(snap.items),
-        event_id=snap.event_id,
+        event_id=None if snap.is_test else snap.event_id,  # no id: the thank-you page sends no Purchase
         upsell_offer=UpsellOfferOut(**offers[0].as_dict()) if offers else None,
         upsell_offers=[UpsellOfferOut(**offer.as_dict()) for offer in offers],
     )

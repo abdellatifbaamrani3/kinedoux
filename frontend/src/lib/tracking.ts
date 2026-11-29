@@ -6,7 +6,7 @@
  */
 import { relayEventToServer, type TrackingContextPayload } from "./api";
 import { ensureStoreIds, sessionFirstTouch } from "./store-track";
-import { META_PIXEL_ID } from "./meta-pixel";
+import { isLiveSite, META_PIXEL_ID } from "./meta-pixel";
 import type { PhoneValidationResult } from "./phone";
 
 export type EventName = "PageView" | "ViewContent" | "AddToCart" | "InitiateCheckout" | "Purchase";
@@ -395,7 +395,7 @@ function flushQueue(): void {
 
 export function loadPixels(): void {
   const w = win();
-  if (!w || w.__kdPixelsLoaded) return;
+  if (!w || !isLiveSite() || w.__kdPixelsLoaded) return;
   w.__kdPixelsLoaded = true;
   try {
     if (META_ID) injectMeta(META_ID);
@@ -441,7 +441,8 @@ export function trackEvent(
 ): string {
   const eventId = opts.eventId ?? makeEventId(name);
   const w = win();
-  if (!w) return eventId;
+  // Test sites get an id back (orders need one) but send nothing to any ad platform.
+  if (!w || !isLiveSite()) return eventId;
 
   if (!opts.skipBrowser) {
     const ev: QueuedEvent = { name, params, eventId };
@@ -487,6 +488,7 @@ export function identifyUserOnWebPixels(phone: PhoneValidationResult, fullName?:
   const w = win();
   if (!w || !phone.isValid) return;
   saveKnownUser({ phone: phone.localDisplay, full_name: fullName });
+  if (!isLiveSite()) return;
   const apply = () => {
     if (w.ttq && TIKTOK_ID) w.ttq.identify?.({ phone_number: phone.e164WithPlus });
     if (w.snaptr && SNAP_ID) w.snaptr("init", SNAP_ID, { user_phone_number: phone.digitsOnlyNoPlus });

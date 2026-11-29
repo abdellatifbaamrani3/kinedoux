@@ -14,7 +14,8 @@ router = APIRouter(prefix="/events", tags=["tracking"])
 @router.post("/track", status_code=202)
 async def track_event(payload: TrackEventIn, request: Request):
     """Server-side relay for PageView / ViewContent / AddToCart / InitiateCheckout (same event_id as browser)."""
-    if not capi_service.capi_enabled():
+    # The shop always sends its page URL. Without a live one, the event is test traffic.
+    if not capi_service.capi_enabled() or not capi_service.is_live_url(payload.event_source_url):
         return {"ok": True, "relayed": False}
 
     phone = validate_and_format_phone(payload.user.phone, settings.PHONE_VALIDATION_MODE) if payload.user.phone else None
@@ -35,7 +36,7 @@ async def track_event(payload: TrackEventIn, request: Request):
     event = CapiEvent(
         name=payload.event_name,
         event_id=payload.event_id,
-        source_url=payload.event_source_url or settings.SITE_URL,
+        source_url=payload.event_source_url,
         user=user,
         value=payload.value,
         currency=payload.currency,
