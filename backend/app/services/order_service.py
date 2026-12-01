@@ -149,7 +149,13 @@ def create_order(
     else:
         raise RuntimeError("could not allocate a unique order number")
 
-    attach_order(db, order, t)
+    # Visit tracking is optional. A failure here must never lose a customer's order.
+    order_number = order.order_number
+    try:
+        with db.begin_nested():
+            attach_order(db, order, t)
+    except Exception:  # noqa: BLE001
+        log.exception("order %s saved without its visit link", order_number)
     db.commit()
     db.refresh(order)
     return order, True
@@ -207,10 +213,12 @@ def finalize_order(
             log.info("order %s: late upsell acceptance applied", order.order_number)
 
     send_sheet = settings.sheets_enabled and not order.sheet_synced
-    send_capi = capi_service.capi_enabled() and not order.capi_purchase_sent and not order.is_test
-    if order.is_test and not order.capi_purchase_sent:
-        order.capi_purchase_sent = True
-        log.info("order %s is an admin test, so no Meta Purchase is sent", order.order_number)
+    # An order with no page URL still counts: some in-app browsers drop tracking data.
+    no_purchase = order.is_test or bool(order.page_url and not capi_service.is_live_url(order.page_url))
+    send_capi = capi_service.capi_enabled() and not order.capi_purchase_sent and not no_purchase
+    if no_purchase and not order.capi_purchase_sent:
+        order.capi_purchase_sent = True  # so the sweeper does not retry it
+        log.info("order %s is an admin test or not from the live site, so no Purchase is sent", order.order_number)
     if send_sheet:
         order.sheet_synced = True  # claim before dispatch -> never double-send
         order.sheet_synced_at = now

@@ -56,6 +56,10 @@ class Settings(BaseSettings):
     SNAP_PIXEL_ID: str = ""
     SNAP_CAPI_ACCESS_TOKEN: str = ""
 
+    # Only pages on these hosts may send events to the live ad pixels (keep in step with
+    # LIVE_HOSTS in frontend/src/lib/meta-pixel.ts). Separate from SITE_URL on purpose.
+    TRACKING_HOSTS: str = "kinedoux.com,www.kinedoux.com"
+
     # 8. Private order desk. Hashed on boot. Never sent to the website.
     ADMIN_EMAIL: str = ""
     ADMIN_PASSWORD: str = ""
@@ -80,6 +84,10 @@ class Settings(BaseSettings):
         origins = [self.FRONTEND_URL.rstrip("/"), *defaults, *extra]
         # preserve order, drop duplicates / empties
         return list(dict.fromkeys(o for o in origins if o))
+
+    @property
+    def tracking_host_set(self) -> set[str]:
+        return {h.strip().lower() for h in self.TRACKING_HOSTS.split(",") if h.strip()}
 
     @property
     def sheets_enabled(self) -> bool:

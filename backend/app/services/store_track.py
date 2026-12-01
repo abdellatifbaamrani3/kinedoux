@@ -117,6 +117,25 @@ def browser_of(user_agent: str) -> str:
     return "Other"
 
 
+def _insert_or_get(db: Session, row):
+    """Insert a new row, or return the one a request at the same moment just saved.
+
+    page_view and product_view leave the browser together, so both can find no
+    visitor and try to create it. The savepoint keeps the rest of the transaction.
+    """
+    model, key = type(row), row.id
+    try:
+        with db.begin_nested():
+            db.add(row)
+            db.flush()
+        return row
+    except IntegrityError:
+        existing = db.get(model, key)
+        if existing is None:
+            raise
+        return existing
+
+
 def _touch_visitor(db: Session, visitor_id: str, user_agent: str, country: str | None, city: str | None) -> Visitor:
     row = db.get(Visitor, visitor_id)
     now = _now()
@@ -130,8 +149,7 @@ def _touch_visitor(db: Session, visitor_id: str, user_agent: str, country: str |
             first_seen_at=now,
             last_seen_at=now,
         )
-        db.add(row)
-        return row
+        return _insert_or_get(db, row)
     row.last_seen_at = now
     row.device = device_of(user_agent)
     row.browser = browser_of(user_agent)
@@ -180,8 +198,7 @@ def _touch_session(db: Session, session_id: str, visitor_id: str, fields: dict, 
             last_seen_at=now,
         )
         _assign_last(row, fields)
-        db.add(row)
-        return row
+        return _insert_or_get(db, row)
     row.last_seen_at = now
     _assign_last(row, fields)
     if ip:

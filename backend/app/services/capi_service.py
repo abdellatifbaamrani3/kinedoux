@@ -13,6 +13,7 @@ import re
 import time
 import uuid
 from dataclasses import dataclass, field
+from urllib.parse import urlsplit
 
 import httpx
 from starlette.concurrency import run_in_threadpool
@@ -331,6 +332,15 @@ def capi_enabled() -> bool:
     return bool(configured_platforms())
 
 
+def is_live_url(url: str | None) -> bool:
+    """True only for a page on the real shop. Localhost and preview hosts are not live."""
+    try:
+        parts = urlsplit((url or "").strip())
+        return parts.scheme in ("http", "https") and (parts.hostname or "") in settings.tracking_host_set
+    except ValueError:
+        return False
+
+
 def _write_log(rows: list[dict]) -> None:
     with SessionLocal() as db:
         db.add_all(PixelEventLog(**row) for row in rows)
@@ -414,6 +424,7 @@ __all__ = [
     "build_snap_payload",
     "build_tiktok_payload",
     "capi_enabled",
+    "is_live_url",
     "send_event",
     "send_purchase",
     "sha256_hash",
