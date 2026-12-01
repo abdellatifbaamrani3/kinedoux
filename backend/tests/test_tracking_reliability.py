@@ -94,6 +94,135 @@ def test_order_is_saved_when_visit_tracking_hits_a_database_error(client, monkey
         assert saved.utm_term is None  # only the failed tracking part was undone
 
 
+# ----------------------------------------------------------------------------- odd tracking values
+def _saved_order(client, body: dict):
+    from app.database import SessionLocal
+    from app.models.order import Order
+
+    r = client.post(f"{API}/orders", json=body)
+    assert r.status_code == 201, r.text
+    assert r.json()["total_mad"] == 287
+    with SessionLocal() as db:
+        return db.get(Order, uuid.UUID(r.json()["id"]))
+
+
+LONG_URL = "https://kinedoux.com/products/kenidoux-palma?fbclid=" + "a" * 3000
+
+
+@pytest.mark.parametrize(
+    "field,sent,saved",
+    [
+        # Labels and links still make sense when shortened.
+        ("utm_source", "s" * 101, "s" * 100),
+        ("utm_medium", "m" * 500, "m" * 100),
+        ("utm_campaign", "c" * 151, "c" * 150),
+        ("utm_content", "ح" * 400, "ح" * 150),
+        ("utm_term", "t" * 151, "t" * 150),
+        ("page_url", LONG_URL, LONG_URL[:1000]),
+        # A shortened ad id points at nothing, so an id that does not fit is left out.
+        ("fbp", "f" * 2049, None),
+        ("fbc", "fb.1.1." + "A" * 2048, None),
+        ("ttp", "p" * 256, None),
+        ("ttclid", "k" * 256, None),
+        ("sc_cookie1", "k" * 256, None),
+        ("sc_click_id", "k" * 256, None),
+        # Values at the limit are kept exactly.
+        ("utm_source", "s" * 100, "s" * 100),
+        ("utm_campaign", "c" * 150, "c" * 150),
+        ("fbc", "fb.1.1." + "A" * 2041, "fb.1.1." + "A" * 2041),
+        ("ttclid", "k" * 255, "k" * 255),
+        # Spaces: labels are trimmed as before, Meta ids are never changed.
+        ("utm_source", "  facebook  ", "facebook"),
+        ("fbc", " fb.1.1.AbC ", " fb.1.1.AbC "),
+        # Text the database cannot store: half an emoji, and a null character.
+        ("utm_content", "promo \ud83d", "promo"),
+        ("utm_content", "pro\x00mo", "promo"),
+        ("fbc", "fb.1.1.Ab\x00C", None),
+        ("ttclid", "abc\ud83d", None),
+        # Not text.
+        ("utm_source", 12345, None),
+        ("fbc", {"a": 1}, None),
+        ("page_url", ["x"], None),
+    ],
+)
+def test_odd_tracking_values_never_lose_the_order(client, field, sent, saved):
+    import json
+
+    body = _order("0691000205", **{field: sent})
+    # Sent as raw JSON, the same way a browser writes half an emoji.
+    r = client.post(f"{API}/orders", content=json.dumps(body), headers={"content-type": "application/json"})
+    assert r.status_code == 201, r.text
+    assert r.json()["total_mad"] == 287
+
+    from app.database import SessionLocal
+    from app.models.order import Order
+
+    with SessionLocal() as db:
+        order = db.get(Order, uuid.UUID(r.json()["id"]))
+        assert getattr(order, field) == saved
+        assert order.event_id == body["event_id"]
+
+
+@pytest.mark.parametrize("field", ["visitor_id", "session_id"])
+def test_a_visit_id_that_is_too_long_is_left_out(client, field):
+    visitor, session = _ids()
+    order = _saved_order(client, _order("0691000206", **{"visitor_id": visitor, "session_id": session, field: "a" * 65}))
+    assert order.visitor_id is None and order.analytics_session_id is None
+
+
+@pytest.mark.parametrize("tracking", [None, [], "text", 5])
+def test_an_order_without_usable_tracking_is_saved(client, tracking):
+    order = _saved_order(client, {**_order("0691000207"), "tracking": tracking})
+    assert order.page_url is None and order.utm_source is None
+
+
+def test_one_odd_value_keeps_the_rest_of_the_tracking(client):
+    visitor, session = _ids()
+    order = _saved_order(
+        client,
+        _order(
+            "0691000208",
+            utm_source="meta",
+            utm_campaign="palma_test_2",
+            fbc="fb.1.1.AbC",
+            ttclid="k" * 900,
+            page_url=LONG_URL,
+            visitor_id=visitor,
+            session_id=session,
+        ),
+    )
+    assert (order.utm_source, order.utm_campaign, order.fbc, order.ttclid) == ("meta", "palma_test_2", "fb.1.1.AbC", None)
+    assert (order.visitor_id, order.analytics_session_id) == (visitor, session)
+
+
+@pytest.mark.parametrize("host,expected", [("https://kinedoux.com", True), ("http://localhost:3000", False)])
+def test_a_shortened_page_url_still_decides_if_purchase_is_sent(client, monkeypatch, host, expected):
+    from app.database import SessionLocal
+    from app.schemas.order import OrderCreate
+    from app.services import capi_service, order_service
+
+    monkeypatch.setattr(capi_service, "capi_enabled", lambda: True)
+    payload = OrderCreate(**_order("0691000209", page_url=f"{host}/products/kenidoux-palma?x=" + "a" * 3000))
+    with SessionLocal() as db:
+        order, _ = order_service.create_order(db, payload, "1.1.1.1", UA)
+        assert len(order.page_url) == 1000
+        assert order_service.finalize_order(db, order.id, accepted=False).send_capi is expected
+
+
+def test_customer_and_product_checks_are_still_strict(client):
+    long_tracking = {"utm_source": "s" * 500, "page_url": LONG_URL}
+    good = _order("0691000210", **long_tracking)
+    for bad in (
+        {**good, "customer_phone": "12345"},
+        {**good, "customer_name": "ab"},
+        {**good, "customer_name": "a" * 201},
+        {**good, "items": []},
+        {**good, "items": [{"product_slug": "kenidoux-palma", "offer_id": "palma-9", "quantity": 1}]},
+        {**good, "event_id": "bad id!"},
+    ):
+        assert client.post(f"{API}/orders", json=bad).status_code == 422
+
+
 # ----------------------------------------------------------------------------- test traffic
 LIVE = ["https://kinedoux.com/products/kenidoux-palma?fbclid=AbC", "https://www.kinedoux.com/", "https://KINEDOUX.com/fr"]
 NOT_LIVE = [

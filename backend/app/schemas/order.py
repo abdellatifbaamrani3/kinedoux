@@ -3,12 +3,37 @@ import uuid
 from datetime import datetime
 from typing import Annotated
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator
+from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, StringConstraints, field_validator
 
-ShortStr = Annotated[str, StringConstraints(strip_whitespace=True, max_length=255)]
 # fbclid is case-sensitive. Do not trim or shorten fbc / fbp.
 ClickStr = Annotated[str, StringConstraints(max_length=2048)]
 EVENT_ID_RE = re.compile(r"^[A-Za-z0-9_\-]{8,100}$")
+
+
+def _storable(value: str) -> str:
+    """Drop what PostgreSQL text cannot hold: null characters and half of a split emoji."""
+    return value.replace("\x00", "").encode("utf-8", "ignore").decode("utf-8")
+
+
+def _label(limit: int) -> BeforeValidator:
+    """A campaign label or a link. Too long: shorten it. Not text: leave it out."""
+
+    def clean(value: object) -> str | None:
+        return (_storable(value).strip()[:limit] or None) if isinstance(value, str) else None
+
+    return BeforeValidator(clean)
+
+
+def _whole_id(limit: int, strip: bool = True) -> BeforeValidator:
+    """An id is only useful whole. Keep it exactly, or leave it out. Never shorten it."""
+
+    def clean(value: object) -> str | None:
+        if not isinstance(value, str) or _storable(value) != value:
+            return None
+        value = value.strip() if strip else value
+        return value if len(value) <= limit else None
+
+    return BeforeValidator(clean)
 
 
 class OrderItemIn(BaseModel):
@@ -23,22 +48,27 @@ class OrderItemIn(BaseModel):
 
 
 class TrackingContext(BaseModel):
+    """Optional ad and visit details. No value here may ever refuse a customer's order.
+
+    Limits match the columns in app/models/order.py.
+    """
+
     model_config = ConfigDict(extra="ignore")
 
-    fbp: ClickStr | None = None
-    fbc: ClickStr | None = None
-    ttp: ShortStr | None = None
-    ttclid: ShortStr | None = None
-    sc_cookie1: ShortStr | None = None
-    sc_click_id: ShortStr | None = None
-    utm_source: Annotated[str, StringConstraints(strip_whitespace=True, max_length=100)] | None = None
-    utm_medium: Annotated[str, StringConstraints(strip_whitespace=True, max_length=100)] | None = None
-    utm_campaign: Annotated[str, StringConstraints(strip_whitespace=True, max_length=150)] | None = None
-    utm_content: Annotated[str, StringConstraints(strip_whitespace=True, max_length=150)] | None = None
-    utm_term: Annotated[str, StringConstraints(strip_whitespace=True, max_length=150)] | None = None
-    visitor_id: Annotated[str, StringConstraints(strip_whitespace=True, max_length=64)] | None = None
-    session_id: Annotated[str, StringConstraints(strip_whitespace=True, max_length=64)] | None = None
-    page_url: Annotated[str, StringConstraints(strip_whitespace=True, max_length=1000)] | None = None
+    fbp: Annotated[str | None, _whole_id(2048, strip=False)] = None
+    fbc: Annotated[str | None, _whole_id(2048, strip=False)] = None
+    ttp: Annotated[str | None, _whole_id(255)] = None
+    ttclid: Annotated[str | None, _whole_id(255)] = None
+    sc_cookie1: Annotated[str | None, _whole_id(255)] = None
+    sc_click_id: Annotated[str | None, _whole_id(255)] = None
+    utm_source: Annotated[str | None, _label(100)] = None
+    utm_medium: Annotated[str | None, _label(100)] = None
+    utm_campaign: Annotated[str | None, _label(150)] = None
+    utm_content: Annotated[str | None, _label(150)] = None
+    utm_term: Annotated[str | None, _label(150)] = None
+    visitor_id: Annotated[str | None, _whole_id(64)] = None
+    session_id: Annotated[str | None, _whole_id(64)] = None
+    page_url: Annotated[str | None, _label(1000)] = None
 
 
 class OrderCreate(BaseModel):
@@ -49,6 +79,11 @@ class OrderCreate(BaseModel):
     items: list[OrderItemIn] = Field(min_length=1, max_length=12)
     event_id: str | None = None  # shared browser/server Purchase dedup id
     tracking: TrackingContext = Field(default_factory=TrackingContext)
+
+    @field_validator("tracking", mode="before")
+    @classmethod
+    def _optional_tracking(cls, v: object) -> object:
+        return v if isinstance(v, (dict, TrackingContext)) else {}
 
     @field_validator("event_id")
     @classmethod
