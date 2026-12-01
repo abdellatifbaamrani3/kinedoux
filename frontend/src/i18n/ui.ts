@@ -142,7 +142,7 @@ const ar = {
   confirmSteps: [
     { title: "1. كتكتب اسمك، رقمك ومدينتك", body: "ما كنطلبوش العنوان الكامل دابا. المدينة كافية باش فريق الدار البيضاء يعيط ليك فالوقت المناسب." },
     { title: "2. كنعيطو ليك من كازا قبل ما نصيفطو", body: "كنأكدو الطلب، العنوان ووقت التوصيل. إلا ما جاوبتيش، الكولية ما كتمشيش — وهادشي كيقلّل الغلط فالباب." },
-    { title: "3. كتخلّص ملي الكولية فيدك", body: "طلب تشوف المنتوج والدليل قبل الخلاص. إلا الليفرور ما قدرش ينتظر، كنكونو قلناها ليك فالمكالمة، والتبديل فابور فـ 14 يوم باقي قائم." },
+    { title: "3. كتخلّص ملي الكولية فيدك", body: "طلب تشوف المنتوج والدليل قبل الخلاص. إلا الليفرور ما قدرش ينتظر، كنكونو قلناها ليك فالمكالمة، والتبديل فابور فـ 14 يوم باقي قائم.", bodyNoGuide: "طلب تشوف المنتوج قبل الخلاص. إلا الليفرور ما قدرش ينتظر، كنكونو قلناها ليك فالمكالمة، والتبديل فابور فـ 14 يوم باقي قائم." },
   ],
   bundleKicker: "الباقة الكاملة",
   bundleSave: (amount: string) => `وفّر ${amount} مقابل الشراء فرادى`,
@@ -370,7 +370,7 @@ const fr: typeof ar = {
   confirmSteps: [
     { title: "1. Vous laissez votre nom, téléphone et ville", body: "On ne demande pas l’adresse complète tout de suite. La ville suffit pour que l’équipe de Casablanca vous appelle au bon moment." },
     { title: "2. On vous appelle de Casa avant l’envoi", body: "On confirme la commande, l’adresse et l’heure. Sans réponse, le colis ne part pas." },
-    { title: "3. Vous payez le colis en main", body: "Demandez à voir le produit et le guide avant de payer. Si le livreur ne peut pas attendre, on vous l’a dit à l’appel, et l’échange offert sous 14 jours reste valable." },
+    { title: "3. Vous payez le colis en main", body: "Demandez à voir le produit et le guide avant de payer. Si le livreur ne peut pas attendre, on vous l’a dit à l’appel, et l’échange offert sous 14 jours reste valable.", bodyNoGuide: "Demandez à voir le produit avant de payer. Si le livreur ne peut pas attendre, on vous l’a dit à l’appel, et l’échange offert sous 14 jours reste valable." },
   ],
   bundleKicker: "Pack complet",
   bundleSave: (amount: string) => `Économisez ${amount} par rapport à l’achat séparé`,
@@ -598,7 +598,7 @@ const en: typeof ar = {
   confirmSteps: [
     { title: "1. You leave your name, phone, and city", body: "We do not ask for the full address yet. The city is enough for the Casablanca team to call at the right time." },
     { title: "2. We call from Casa before we ship", body: "We confirm the order, the address, and the time. If you do not answer, the box does not leave." },
-    { title: "3. You pay when the parcel is in your hands", body: "Ask to see the product and the guide before you pay. If the courier cannot wait, we already said so on the call, and the free 14-day exchange still stands." },
+    { title: "3. You pay when the parcel is in your hands", body: "Ask to see the product and the guide before you pay. If the courier cannot wait, we already said so on the call, and the free 14-day exchange still stands.", bodyNoGuide: "Ask to see the product before you pay. If the courier cannot wait, we already said so on the call, and the free 14-day exchange still stands." },
   ],
   bundleKicker: "Full kit",
   bundleSave: (amount: string) => `Save ${amount} versus buying them separately`,

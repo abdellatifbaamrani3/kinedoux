@@ -335,7 +335,7 @@ const HOME_EN = {
 };
 
 const FAQ_FR = [
-  { q: "Puis-je voir le produit avant de payer ?", a: "Vous payez en espèces quand le colis est dans vos mains. Demandez au livreur de vous montrer le produit et le guide. Si le transporteur de votre ville ne permet pas l’ouverture, on vous le dit lors de l’appel de Casablanca, et l’échange offert sous 14 jours reste valable." },
+  { q: "Puis-je voir le produit avant de payer ?", a: "Vous payez en espèces quand le colis est dans vos mains. Demandez au livreur de vous montrer le produit et le guide. Si le transporteur de votre ville ne permet pas l’ouverture, on vous le dit lors de l’appel de Casablanca, et l’échange offert sous 14 jours reste valable.", aNoGuide: "Vous payez en espèces quand le colis est dans vos mains. Demandez au livreur de vous montrer le produit. Si le transporteur de votre ville ne permet pas l’ouverture, on vous le dit lors de l’appel de Casablanca, et l’échange offert sous 14 jours reste valable." },
   { q: "Qui m’appelle, et pourquoi ?", a: "L’équipe Kinédoux à Casablanca appelle pour confirmer le nom, la ville, l’adresse et l’horaire. La commande ne part pas tant que vous n’avez pas répondu." },
   { q: "Combien de temps pour la livraison, et combien ça coûte ?", a: "La livraison est offerte sur toutes les offres, après votre réponse à l’appel. 24 à 48 h pour Casablanca, Rabat, Tanger, Kénitra, Marrakech, Fès et Agadir. Pour les autres villes, on fixe le jour pendant l’appel, en général entre 2 et 5 jours." },
   { q: "Si la taille ne va pas, comment échanger ?", a: "Chaque ceinture Lumba arrive avec une rallonge d’environ 70 à 130 cm. En plus, échange offert pendant 14 jours sur WhatsApp." },
@@ -344,7 +344,7 @@ const FAQ_FR = [
 ];
 
 const FAQ_EN = [
-  { q: "Can I see the product before I pay?", a: "You pay cash when the parcel is in your hands. Ask the courier to show you the product and the guide. If your city’s courier does not allow opening, we say so on the Casablanca call, and the free 14-day exchange still stands." },
+  { q: "Can I see the product before I pay?", a: "You pay cash when the parcel is in your hands. Ask the courier to show you the product and the guide. If your city’s courier does not allow opening, we say so on the Casablanca call, and the free 14-day exchange still stands.", aNoGuide: "You pay cash when the parcel is in your hands. Ask the courier to show you the product. If your city’s courier does not allow opening, we say so on the Casablanca call, and the free 14-day exchange still stands." },
   { q: "Who calls me, and why?", a: "The Kinédoux team in Casablanca calls to confirm your name, city, address, and delivery time. The order does not ship until you answer." },
   { q: "How long is delivery, and what does it cost?", a: "Delivery is free on every offer, after you answer the call. 24 to 48 hours for Casablanca, Rabat, Tangier, Kenitra, Marrakech, Fes, and Agadir. For other cities, we set the day on the call, usually 2 to 5 days." },
   { q: "If the size is wrong, how do I exchange it?", a: "Every Lumba belt comes with an extension for about 70 to 130 cm. On top of that, exchange is free for 14 days on WhatsApp." },

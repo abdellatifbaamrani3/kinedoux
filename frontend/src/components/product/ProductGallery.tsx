@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import type { Product } from "@/data/products";
 import { GALLERY_BLUR } from "@/data/gallery-blur";
@@ -12,6 +12,16 @@ export function ProductGallery({ product }: { product: Product }) {
   const ui = uiCopy(useLocale());
   const scroller = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
+  // The slides sit side by side, so native lazy loading fetches them all at once. Only the
+  // first photo loads with the page. The rest load when the shopper uses the gallery, and stay.
+  const [ready, setReady] = useState<ReadonlySet<number>>(() => new Set([0]));
+  const reveal = useCallback((from: number, to: number) => {
+    setReady((current) => {
+      const next = new Set(current);
+      for (let i = Math.max(0, Math.min(from, to)); i <= Math.max(from, to); i += 1) next.add(i);
+      return next.size === current.size ? current : next;
+    });
+  }, []);
   const slides = product.gallery.length > 0 ? product.gallery : [{ src: product.image, label: product.nameAr, alt: product.nameAr, fit: "cover" as const }];
 
   useEffect(() => {
@@ -32,7 +42,17 @@ export function ProductGallery({ product }: { product: Product }) {
     return () => io.disconnect();
   }, [slides.length]);
 
+  function handleScroll() {
+    const root = scroller.current;
+    if (!root || root.clientWidth === 0) return;
+    // scrollLeft is negative in RTL. Ignore sub-pixel noise so nothing loads before a swipe.
+    const offset = Math.abs(root.scrollLeft);
+    if (offset < 2) return;
+    reveal(0, Math.min(slides.length - 1, Math.floor(offset / root.clientWidth) + 1));
+  }
+
   function goTo(next: number) {
+    reveal(index, next);
     const root = scroller.current;
     const slide = root?.querySelector<HTMLElement>(`[data-index="${next}"]`);
     slide?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
@@ -43,20 +63,23 @@ export function ProductGallery({ product }: { product: Product }) {
       <div className="kd-hero-frame">
         <div
           ref={scroller}
+          onScroll={handleScroll}
           className="absolute inset-0 flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {slides.map((img, i) => {
             const fit = img.fit ?? "cover";
             const blur = GALLERY_BLUR[img.src];
+            const isReady = ready.has(i);
             return (
               <div key={`${img.src}-${i}`} data-index={i} className="relative h-full min-w-full shrink-0 snap-center snap-always overflow-hidden">
                 {fit === "blur" ? (
                   <div
                     aria-hidden
                     className="pointer-events-none absolute inset-0 scale-[1.15] bg-cover bg-center blur-[24px] brightness-[.85]"
-                    style={{ backgroundImage: `url(${img.src})` }}
+                    style={{ backgroundImage: isReady ? `url(${img.src})` : blur ? `url("${blur}")` : undefined }}
                   />
                 ) : null}
+                {isReady ? (
                 <img
                   src={img.src}
                   alt={img.alt ?? img.label}
@@ -65,7 +88,7 @@ export function ProductGallery({ product }: { product: Product }) {
                   sizes="(min-width: 1024px) 55vw, 100vw"
                   decoding="async"
                   fetchPriority={i === 0 ? "high" : "auto"}
-                  loading={i === 0 ? "eager" : "lazy"}
+                  loading="eager"
                   className="absolute inset-0 h-full w-full"
                   style={{
                     objectFit: fit === "blur" ? "contain" : "cover",
@@ -76,6 +99,7 @@ export function ProductGallery({ product }: { product: Product }) {
                     backgroundRepeat: "no-repeat",
                   }}
                 />
+                ) : null}
               </div>
             );
           })}

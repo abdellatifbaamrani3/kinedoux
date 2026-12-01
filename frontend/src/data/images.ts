@@ -69,10 +69,10 @@ export const IMAGES = {
     "kenidoux-palma": {
       ...set("palma"),
       main: "/images/palma/neck.webp",
-      mechanism: "/images/palma/cutaway.webp",
+      mechanism: "/images/palma/neck.webp",
       lifestyle: "/images/palma/sofa.webp",
       kit: "/images/palma/nodes.webp",
-      sections: ["/images/palma/sofa.webp", "/images/palma/cutaway.webp", "/images/palma/heat.webp"],
+      sections: ["/images/palma/sofa.webp", "/images/palma/neck.webp", "/images/palma/heat.webp"],
     },
   } as Record<string, ProductImageSet>,
 };

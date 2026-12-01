@@ -106,7 +106,7 @@ export type Product = {
   howTitle: string;
   finalTitle: string;
   compareTitle: string;
-  /** Market column. Same length as comparisonOriginal. No invented specs. */
+  /** Market column. Same length as comparisonOriginal. No invented specs. Leave both [] to hide the section. */
   compareMarket: string[];
   photos: {
     problem: string;
@@ -119,7 +119,17 @@ export type Product = {
     box: string;
     final?: string;
   };
+  /** Alt text for photos.solution. Falls back to the section title. */
+  solutionAlt?: string;
+  /** Icons for whoFor, in the same order. Falls back to the shared set. */
+  whoIcons?: WhoIcon[];
+  /** Set to false when the box has no printed guide, so the page does not promise one. */
+  hasGuide?: boolean;
+  /** Image for shared links (WhatsApp, Facebook). JPEG, 1200x630. */
+  shareImage?: string;
 };
+
+export type WhoIcon = "seat" | "screen" | "people";
 
 const ALL: ProductSlug[] = ["kenidoux-lumba", "kenidoux-posta", "kenidoux-calma"];
 
@@ -656,19 +666,16 @@ const palma: Product = {
   testimonials: [],
   painScene: "الراس محني على التيليفون، والكتاف تقال من الجلسة. كتبغي غير شي يدين يعجنو ليك الرقبة.",
   whoFor: ["خدامين قدام الشاشة", "الواليدين", "اللي كيرتاحو جالسين ولا راقدين"],
+  whoIcons: ["screen", "people", "seat"],
+  hasGuide: false,
+  shareImage: "/images/palma/share-1200x630.jpg",
   howTitle: "حطّو، شدّ الحزام، وارتاح جالس ولا راقد",
   finalTitle: "جالس أو راقد. الحزام كيثبت الجهاز.",
   compareTitle: "علاش تختار كينيدو بالما؟",
-  compareMarket: [
-    "بدون دليل بالدارجة وبدون متابعة",
-    "بدون ضمان واضح",
-    "إعلان عام بلا مواكبة بعد الطلب",
-    "بدون متابعة من بعد الطلب",
-    "بدون مواكبة من الدار البيضاء",
-  ],
+  compareMarket: [],
   photos: {
     problem: "/images/palma/sofa.webp",
-    solution: "/images/palma/cutaway.webp",
+    solution: "/images/palma/neck.webp",
     how: "/images/palma/rest.webp",
     heat: "/images/palma/heat.webp",
     heatTitle: "دفء على الوجه اللي كيلمس الكتف",
@@ -719,7 +726,7 @@ const palma: Product = {
   sections: [
     {
       kind: "emotional",
-      title: "رقبتك مشدودة من بعد نهار طويل؟",
+      title: "من بعد نهار طويل، خود وقت للراحة",
       body: "ثبت الحزام وخلي اليدين يخدموا على الرقبة والكتاف. وقّف ملي ترتاح.",
       bullets: ["حزام كيثبت الجهاز", "يدين كيعجنو الرقبة والكتاف", "جالس في الصالون أو راقد"],
       image: IMAGES.products["kenidoux-palma"].sections[0],
@@ -727,7 +734,7 @@ const palma: Product = {
     {
       kind: "science",
       title: "يدين كيعجنو الرقبة والكتاف، ودفء خفيف",
-      body: "من الداخل محرك كيحرك اليدين على الرقبة والكتاف. الدفء باين على الوجه اللي كيلمس الكتف.",
+      body: "اليدين كيعجنو الرقبة والكتاف، والحزام كيثبت الجهاز. الدفء باين على الوجه اللي كيلمس الكتف.",
       bullets: ["يدين كيعجنو الرقبة والكتاف", "دفء على الوجه الداخلي", "حزام باش يبقى الجهاز ثابت"],
       image: IMAGES.products["kenidoux-palma"].sections[1],
     },
@@ -763,15 +770,10 @@ const palma: Product = {
   ],
   stepsImage: "/images/palma/rest.webp",
   stepsImageAlt: "كينيدو بالما مثبت بالحزام على الرقبة، والشخص مرتاح",
-  scienceImageAlt: "داخل كينيدو بالما: المحرك كيحرك اليدين على الرقبة والكتاف",
+  scienceImageAlt: "كينيدو بالما على الرقبة: يد التدليك، الحزام والجهاز كامل",
+  solutionAlt: "كينيدو بالما على الرقبة: يد التدليك، الحزام والجهاز كامل",
   kitImageAlt: "يدين كينيدو بالما، الغطاء القماش، والحزام",
-  comparisonOriginal: [
-    "يدين كيعجنو الرقبة والكتاف",
-    "حزام كيثبت الجهاز",
-    "تبديل فابور فـ 14 يوم",
-    "دفء باين على الكتف",
-    "مواكبة من الدار البيضاء",
-  ],
+  comparisonOriginal: [],
   crossSellPitches: {
     "kenidoux-lumba": "أضف تدليك الرقبة والكتاف مع نفس الكولية",
     "kenidoux-posta": "أضف تدليك الرقبة والكتاف مع نفس الكولية",
@@ -779,16 +781,9 @@ const palma: Product = {
   },
   gallery: [
     {
-      src: "/images/palma/neck.webp",
+      src: "/images/palma/neck-hero.webp",
       label: "على الرقبة",
       alt: "كينيدو بالما مثبت بالحزام على الرقبة والكتف",
-      fit: "cover",
-      focus: "88% center",
-    },
-    {
-      src: "/images/palma/cutaway.webp",
-      label: "كيفاش كيعجن",
-      alt: "داخل الجهاز: المحرك كيحرك اليدين على الرقبة والكتاف",
       fit: "blur",
     },
     {

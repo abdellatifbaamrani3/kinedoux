@@ -21,6 +21,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!product) return { title: "Kinédoux" };
   const localized = localizeProduct(product, locale);
   const path = localePath(`/products/${slug}`, locale as Locale);
+  const shareTitle = `${localized.nameAr} | Kinédoux`;
+  const shareImages = product.shareImage
+    ? [{ url: `${SITE_URL}${product.shareImage}`, width: 1200, height: 630, type: "image/jpeg", alt: localized.gallery[0]?.alt ?? localized.nameAr }]
+    : undefined;
   return {
     title: localized.nameAr,
     description: localized.metaDescription,
@@ -32,7 +36,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         en: `${SITE_URL}/en/products/${slug}`,
       },
     },
-    openGraph: { title: `${localized.nameAr} | Kinédoux`, description: localized.metaDescription, url: `${SITE_URL}${path}` },
+    openGraph: {
+      title: shareTitle,
+      description: localized.metaDescription,
+      url: `${SITE_URL}${path}`,
+      ...(shareImages ? { images: shareImages } : {}),
+    },
+    ...(shareImages
+      ? { twitter: { card: "summary_large_image" as const, title: shareTitle, description: localized.metaDescription, images: shareImages } }
+      : {}),
   };
 }
 

@@ -6,7 +6,7 @@ import { faqCopy, homeCopy } from "@/i18n/home-copy";
 import { localePath } from "@/i18n/locale";
 import { localizeProduct, localizeProducts } from "@/i18n/products-copy";
 import { uiCopy } from "@/i18n/ui";
-import { fullKitOffer, type Product } from "@/data/products";
+import { fullKitOffer, type Product, type WhoIcon } from "@/data/products";
 import { CONFIRMATION_PHONE } from "@/data/order-upgrade";
 import { IMAGES } from "@/data/images";
 import { sectionImageSize } from "@/data/section-image-size";
@@ -19,6 +19,7 @@ import { MidOrderCta } from "./MidOrderCta";
 import { WhatsAppAskLink } from "./WhatsAppAskLink";
 
 const WHO_ICONS = [Armchair, Monitor, Users] as const;
+const WHO_ICON_BY_NAME: Record<WhoIcon, typeof Armchair> = { seat: Armchair, screen: Monitor, people: Users };
 
 export async function ProductLandingView({ product: source }: { product: Product }) {
   const locale = await getLocale();
@@ -32,10 +33,17 @@ export async function ProductLandingView({ product: source }: { product: Product
   const kit = localizeProduct(fullKitOffer().product, locale);
   const bundleOffer = kit.offers.find((item) => item.id === fullKitOffer().offer.id) ?? fullKitOffer().offer;
   const photos = product.photos;
-  const faqs = faqCopy(locale).filter((item) => {
-    if (product.slug === "kenidoux-lumba") return true;
-    return !/لومبا|Lumba/i.test(`${item.q} ${item.a}`);
-  });
+  const noGuide = product.hasGuide === false;
+  const faqs = faqCopy(locale)
+    .filter((item) => {
+      if (product.slug === "kenidoux-lumba") return true;
+      return !/لومبا|Lumba/i.test(`${item.q} ${item.a}`);
+    })
+    .map(({ q, a, aNoGuide }: { q: string; a: string; aNoGuide?: string }) => ({ q, a: (noGuide && aNoGuide) || a }));
+  const confirmSteps = ui.confirmSteps.map(({ title, body, bodyNoGuide }: { title: string; body: string; bodyNoGuide?: string }) => ({
+    title,
+    body: (noGuide && bodyNoGuide) || body,
+  }));
 
   return (
     <>
@@ -79,7 +87,8 @@ export async function ProductLandingView({ product: source }: { product: Product
             <h2 className="text-kd-h2 font-bold text-brand-dark">{ui.whoTitle}</h2>
             <ul className="mt-3 grid gap-3 sm:grid-cols-3">
               {product.whoFor.map((line, index) => {
-                const Icon = WHO_ICONS[index] ?? Moon;
+                const named = product.whoIcons?.[index];
+                const Icon = named ? WHO_ICON_BY_NAME[named] : (WHO_ICONS[index] ?? Moon);
                 return (
                   <li key={line} className="flex items-center gap-3 rounded-2xl border border-brand/10 bg-white p-4">
                     <Icon className="h-5 w-5 shrink-0 text-brand" aria-hidden />
@@ -92,7 +101,7 @@ export async function ProductLandingView({ product: source }: { product: Product
 
           <section className="px-4 py-4 lg:px-0">
             <article className="overflow-hidden rounded-2xl border border-brand/10 bg-white">
-              <SectionImage {...sectionImageSize(photos.solution)} src={photos.solution} alt={science?.title ?? product.nameAr} className="rounded-none" />
+              <SectionImage {...sectionImageSize(photos.solution)} src={photos.solution} alt={product.solutionAlt ?? science?.title ?? product.nameAr} className="rounded-none" />
               <div className="p-4">
                 <p className="text-kd-small font-medium text-brand">{ui.solution}</p>
                 <h2 className="mt-3 text-kd-h2 font-bold text-brand-dark">{science?.title}</h2>
@@ -172,6 +181,7 @@ export async function ProductLandingView({ product: source }: { product: Product
             </div>
           </section>
 
+          {product.comparisonOriginal.length > 0 ? (
           <section id="comparison" className="px-4 py-4 lg:px-0">
             <h2 className="text-kd-h2 font-bold text-brand-dark">{product.compareTitle}</h2>
             <ul className="mt-3 grid gap-3">
@@ -189,13 +199,14 @@ export async function ProductLandingView({ product: source }: { product: Product
               ))}
             </ul>
           </section>
+          ) : null}
 
           <MidOrderCta />
 
           <section id="delivery" className="px-4 py-4 lg:px-0">
             <h2 className="text-kd-h2 font-bold text-brand-dark">{ui.confirmTitle}</h2>
             <ol className="mt-3 grid gap-3">
-              {ui.confirmSteps.map((step, index) => (
+              {confirmSteps.map((step, index) => (
                 <li key={step.title} className="rounded-2xl border border-brand/10 bg-white p-4">
                   <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-sage text-kd-small font-bold text-brand">{index + 1}</span>
                   <h3 className="mt-3 text-kd-h3 font-bold text-brand-dark">{step.title}</h3>

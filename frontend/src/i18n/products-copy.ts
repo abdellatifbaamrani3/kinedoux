@@ -241,13 +241,13 @@ const FR = {
     },
     sections: [
       {
-        title: "Quelques minutes pour la nuque, assis ou allongé",
+        title: "Après une longue journée, prenez un moment pour vous détendre",
         body: "Fermez la sangle et laissez les mains travailler sur la nuque et les épaules. Arrêtez quand vous êtes reposé.",
         bullets: ["La sangle tient l’appareil", "Les mains pétrissent la nuque et les épaules", "Assis au salon ou allongé"],
       },
       {
         title: "Des mains qui pétrissent, et de la chaleur sur l’épaule",
-        body: "À l’intérieur, un moteur fait bouger les mains sur la nuque et les épaules. La chaleur se voit sur la face qui touche l’épaule.",
+        body: "Les mains pétrissent la nuque et les épaules, et la sangle tient l’appareil. La chaleur se voit sur la face qui touche l’épaule.",
         bullets: ["Mains sur la nuque et les épaules", "Chaleur sur la face interne", "Une sangle pour qu’il reste en place"],
       },
       {
@@ -267,15 +267,9 @@ const FR = {
       { title: "Arrêtez quand vous êtes reposé", body: "Assis ou allongé. Si quelque chose ne va pas, arrêtez." },
     ],
     stepsImageAlt: "Kinédoux Palma fixé à la nuque, au repos",
-    scienceImageAlt: "À l’intérieur : le moteur fait bouger les mains sur la nuque et les épaules",
+    scienceImageAlt: "Kinédoux Palma sur la nuque : la main de massage, la sangle et l’appareil entier",
+    solutionAlt: "Kinédoux Palma sur la nuque : la main de massage, la sangle et l’appareil entier",
     kitImageAlt: "Les mains de Kinédoux Palma, le tissu et la sangle",
-    comparisonOriginal: [
-      "Mains qui pétrissent la nuque et les épaules",
-      "Sangle qui tient l’appareil",
-      "Échange offert sous 14 jours",
-      "Chaleur visible sur l’épaule",
-      "Suivi depuis Casablanca",
-    ],
     crossSellPitches: {
       "kenidoux-lumba": "Ajoutez le massage nuque et épaules dans le même colis",
       "kenidoux-posta": "Ajoutez le massage nuque et épaules dans le même colis",
@@ -283,7 +277,6 @@ const FR = {
     },
     gallery: [
       { label: "Sur la nuque", alt: "Kinédoux Palma fixé à la nuque et à l’épaule" },
-      { label: "Comment il pétrit", alt: "Le moteur fait bouger les mains sur la nuque et les épaules" },
       { label: "À la maison", alt: "Une femme assise avec Palma sur la nuque" },
       { label: "Au repos", alt: "Kinédoux Palma sur la nuque, allongée" },
       { label: "Les mains", alt: "Les mains de massage, le tissu et la sangle" },
@@ -523,13 +516,13 @@ const EN = {
     },
     sections: [
       {
-        title: "A few minutes for the neck, sitting or lying down",
+        title: "After a long day, take time to relax",
         body: "Fasten the strap and let the hands work on the neck and shoulders. Stop when you feel rested.",
         bullets: ["The strap holds it", "Hands knead the neck and shoulders", "Sitting in the living room or lying down"],
       },
       {
         title: "Kneading hands, and warmth on the shoulder",
-        body: "Inside, a motor moves the hands over the neck and shoulders. The warmth shows on the side that touches the shoulder.",
+        body: "The hands knead the neck and shoulders, and the strap holds the device. The warmth shows on the side that touches the shoulder.",
         bullets: ["Hands on the neck and shoulders", "Warmth on the inner side", "A strap so it stays put"],
       },
       {
@@ -549,15 +542,9 @@ const EN = {
       { title: "Stop when you feel rested", body: "Sitting or lying down. If something feels wrong, stop." },
     ],
     stepsImageAlt: "Kinédoux Palma strapped on the neck, at rest",
-    scienceImageAlt: "Inside: the motor moves the hands over the neck and shoulders",
+    scienceImageAlt: "Kinédoux Palma on the neck: the massage hand, strap, and full device",
+    solutionAlt: "Kinédoux Palma on the neck: the massage hand, strap, and full device",
     kitImageAlt: "The Palma massage hands, fabric cover, and strap",
-    comparisonOriginal: [
-      "Hands that knead the neck and shoulders",
-      "A strap that holds it",
-      "Free exchange within 14 days",
-      "Visible warmth on the shoulder",
-      "Follow-up from Casablanca",
-    ],
     crossSellPitches: {
       "kenidoux-lumba": "Add the neck and shoulder massage in the same box",
       "kenidoux-posta": "Add the neck and shoulder massage in the same box",
@@ -565,7 +552,6 @@ const EN = {
     },
     gallery: [
       { label: "On the neck", alt: "Kinédoux Palma strapped on the neck and shoulder" },
-      { label: "How it kneads", alt: "The motor moves the hands over the neck and shoulders" },
       { label: "At home", alt: "A woman sitting with Palma on her neck" },
       { label: "At rest", alt: "Kinédoux Palma on the neck while lying down" },
       { label: "The hands", alt: "The massage hands, fabric, and strap" },
