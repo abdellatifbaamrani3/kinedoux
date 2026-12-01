@@ -3,9 +3,9 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 
-import { CITIES } from "@/data/cities";
 import { api } from "@/lib/api";
 import { firePurchaseOnce, settleCodOrder } from "@/lib/confirm-order";
+import { CITY_MAX, isCityValid, NAME_MAX, orderCustomerName } from "@/lib/order-name";
 import { phonePlaceholder, validateAndFormatPhone } from "@/lib/phone";
 import { trackStore } from "@/lib/store-track";
 import { getTrackingContext, identifyUserOnWebPixels, makeEventId } from "@/lib/tracking";
@@ -34,7 +34,7 @@ export function CheckoutPopupModal() {
 
   const phoneResult = useMemo(() => validateAndFormatPhone(phone, locale), [phone, locale]);
   const nameOk = name.trim().length >= 3;
-  const cityOk = (CITIES as readonly string[]).includes(city);
+  const cityOk = isCityValid(city);
   const canSubmit = nameOk && phoneResult.isValid && cityOk && items.length > 0 && !submitting;
   const checkoutSent = useRef(false);
 
@@ -63,7 +63,7 @@ export function CheckoutPopupModal() {
       identifyUserOnWebPixels(phoneResult, name.trim());
       const eventId = makeEventId("Purchase");
       const order = await api.createOrder({
-        customer_name: `${name.trim()} — ${city}`,
+        customer_name: orderCustomerName(name, city),
         customer_phone: phone,
         items: items.map((i) => ({
           product_slug: i.productSlug,
@@ -126,6 +126,7 @@ export function CheckoutPopupModal() {
               autoComplete="name"
               required
               minLength={3}
+              maxLength={NAME_MAX}
             />
           </label>
           <label className="block">
@@ -153,22 +154,18 @@ export function CheckoutPopupModal() {
           </label>
           <label className="block">
             <span className="mb-1 block text-sm font-extrabold">{ui.city}</span>
-            <select
+            <input
               value={city}
               onChange={(e) => setCity(e.target.value)}
+              placeholder={ui.cityPlaceholder}
+              autoComplete="address-level2"
               className={cn(
                 "w-full rounded-xl border-2 bg-alabaster px-4 py-3 outline-none",
                 city.length === 0 ? "border-brand/15" : cityOk ? "border-brand" : "border-coral",
               )}
               required
-            >
-              <option value="">{ui.chooseCity}</option>
-              {CITIES.map((c) => (
-                <option key={c} value={c}>
-                  {c}
-                </option>
-              ))}
-            </select>
+              maxLength={CITY_MAX}
+            />
             <p className="mt-1 text-xs text-muted">{ui.cityHint}</p>
           </label>
           {error ? <p className="rounded-xl bg-coral/10 p-3 text-sm font-bold text-coral">{error}</p> : null}

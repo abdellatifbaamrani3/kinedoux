@@ -3,13 +3,13 @@
 import { useMemo, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 
-import { CITIES } from "@/data/cities";
 import { isBundleOffer, submitLine, type Offer, type Product } from "@/data/products";
 import { useLocale } from "@/i18n/locale-context";
 import { localePath } from "@/i18n/locale";
 import { uiCopy } from "@/i18n/ui";
 import { api } from "@/lib/api";
 import { firePurchaseOnce, settleCodOrder } from "@/lib/confirm-order";
+import { CITY_MAX, isCityValid, NAME_MAX, orderCustomerName } from "@/lib/order-name";
 import { validateAndFormatPhone } from "@/lib/phone";
 import { trackStore } from "@/lib/store-track";
 import { getTrackingContext, identifyUserOnWebPixels, makeEventId, trackEvent } from "@/lib/tracking";
@@ -36,7 +36,6 @@ export function InlineOrderForm({
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [city, setCity] = useState("");
-  const [address, setAddress] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submitCount, setSubmitCount] = useState(0);
@@ -45,7 +44,7 @@ export function InlineOrderForm({
 
   const phoneResult = useMemo(() => validateAndFormatPhone(phone, locale), [phone, locale]);
   const nameOk = name.trim().length >= 3;
-  const cityOk = (CITIES as readonly string[]).includes(city);
+  const cityOk = isCityValid(city);
   const canSubmit = nameOk && phoneResult.isValid && cityOk && !submitting;
   const line = submitLine(product, offer);
   const showNameError = submitCount > 0 && !nameOk;
@@ -75,7 +74,7 @@ export function InlineOrderForm({
     trackStore("checkout_started", { product_slug: line.product_slug, value_mad: offer.price });
   }
 
-  function markField(field: "name" | "phone" | "city" | "address", ok: boolean) {
+  function markField(field: "name" | "phone" | "city", ok: boolean) {
     if (!ok) return;
     try {
       const key = `kd_field_${field}`;
@@ -106,16 +105,10 @@ export function InlineOrderForm({
     setSubmitting(true);
     const eventId = makeEventId("Purchase");
     const fullName = name.trim();
-    const addressLine = address.trim();
-    let customerName = `${fullName} — ${city}`;
-    if (addressLine) {
-      const withAddress = `${customerName} — ${addressLine}`;
-      customerName = withAddress.length <= 200 ? withAddress : customerName;
-    }
     try {
       identifyUserOnWebPixels(phoneResult, fullName);
       const order = await api.createOrder({
-        customer_name: customerName,
+        customer_name: orderCustomerName(name, city),
         customer_phone: phone,
         items: [{ product_slug: line.product_slug, offer_id: line.offer_id, quantity: 1, is_cross_sell: false }],
         event_id: eventId,
@@ -147,6 +140,7 @@ export function InlineOrderForm({
           }}
           placeholder={ui.namePlaceholder}
           autoComplete="name"
+          maxLength={NAME_MAX}
           aria-invalid={showNameError}
           className={cn(fieldClass, showNameError && "border-coral/40")}
         />
@@ -174,41 +168,21 @@ export function InlineOrderForm({
       </label>
       <label className="block" htmlFor="order-city">
         <span className="mb-1 block text-kd-label font-bold text-brand-dark">{ui.fieldCity}</span>
-        <select
+        <input
           id="order-city"
           name="city"
           value={city}
           onChange={(e) => {
             setCity(e.target.value);
-            markField("city", (CITIES as readonly string[]).includes(e.target.value));
+            markField("city", isCityValid(e.target.value));
           }}
+          placeholder={ui.cityPlaceholder}
+          autoComplete="address-level2"
+          maxLength={CITY_MAX}
           aria-invalid={showCityError}
           className={cn(fieldClass, showCityError && "border-coral/40")}
-        >
-          <option value="">{ui.chooseCity}</option>
-          {CITIES.map((c) => (
-            <option key={c} value={c}>
-              {c}
-            </option>
-          ))}
-        </select>
-        {showCityError ? <p className="mt-1 text-kd-small font-medium text-coral">{ui.cityError}</p> : null}
-      </label>
-      <label className="block" htmlFor="order-address">
-        <span className="mb-1 block text-kd-label font-bold text-brand-dark">{ui.fieldAddress}</span>
-        <input
-          id="order-address"
-          name="street-address"
-          value={address}
-          onChange={(e) => {
-            setAddress(e.target.value);
-            markField("address", e.target.value.trim().length > 0);
-          }}
-          placeholder={ui.addressPlaceholder}
-          autoComplete="street-address"
-          maxLength={120}
-          className={fieldClass}
         />
+        {showCityError ? <p className="mt-1 text-kd-small font-medium text-coral">{ui.cityError}</p> : null}
       </label>
       {error ? <p className="text-kd-secondary font-bold text-coral">{error}</p> : null}
       <OrderBump product={product} />
