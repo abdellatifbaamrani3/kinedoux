@@ -57,6 +57,24 @@ const ar: BlockCopy = {
   bundleButton: "الباقة الكاملة",
   bundleMath: (price, was) => `الثلاثة بـ ${price} بلاصة ${was}`,
   products: {
+    "kenidoux-talona": {
+      single: { name: "زوج واحد", detail: "ليك نتا · جوج كعبيات", button: "زوج واحد" },
+      pair: {
+        name: "جوج أزواج — ليك وللدار",
+        button: "جوج أزواج",
+        detail: (perUnit) => `${perUnit} درهم للزوج · فنفس الكولية`,
+        math: (second, was) => `الزوج التاني بـ ${second} بلاصة ${was}`,
+      },
+    },
+    "kenidoux-dorma": {
+      single: { name: "مخدة وحدة", detail: "ليك نتا · المخدة + الحزام", button: "مخدة وحدة" },
+      pair: {
+        name: "جوج — ليك وللواليدين",
+        button: "جوج مخدات",
+        detail: (perUnit) => `${perUnit} درهم للمخدة · فنفس الكولية`,
+        math: (second, was) => `المخدة التانية بـ ${second} بلاصة ${was}`,
+      },
+    },
     "kenidoux-palma": {
       single: { name: "جهاز واحد", detail: "ليك نتا · الجهاز + الحزام", button: "جهاز واحد" },
       pair: {
@@ -108,6 +126,24 @@ const fr: BlockCopy = {
   bundleButton: "le pack complet",
   bundleMath: (price, was) => `Les trois à ${price} au lieu de ${was}`,
   products: {
+    "kenidoux-talona": {
+      single: { name: "Une paire", detail: "Pour vous · deux talonnettes", button: "une paire" },
+      pair: {
+        name: "Deux paires — pour vous et la maison",
+        button: "deux paires",
+        detail: (perUnit) => `${perUnit} DH la paire · même colis`,
+        math: (second, was) => `La 2e paire à ${second} au lieu de ${was}`,
+      },
+    },
+    "kenidoux-dorma": {
+      single: { name: "Un coussin", detail: "Pour vous · coussin + sangle", button: "un coussin" },
+      pair: {
+        name: "Deux — pour vous et vos parents",
+        button: "deux coussins",
+        detail: (perUnit) => `${perUnit} DH le coussin · même colis`,
+        math: (second, was) => `Le 2e coussin à ${second} au lieu de ${was}`,
+      },
+    },
     "kenidoux-palma": {
       single: { name: "Un appareil", detail: "Pour vous · appareil + sangle", button: "un appareil" },
       pair: {
@@ -159,6 +195,24 @@ const en: BlockCopy = {
   bundleButton: "the full kit",
   bundleMath: (price, was) => `All three for ${price} instead of ${was}`,
   products: {
+    "kenidoux-talona": {
+      single: { name: "One pair", detail: "For you · two heel cups", button: "one pair" },
+      pair: {
+        name: "Two pairs — for you and home",
+        button: "two pairs",
+        detail: (perUnit) => `${perUnit} DH a pair · same parcel`,
+        math: (second, was) => `The 2nd pair is ${second} instead of ${was}`,
+      },
+    },
+    "kenidoux-dorma": {
+      single: { name: "One pillow", detail: "For you · pillow + strap", button: "one pillow" },
+      pair: {
+        name: "Two — for you and your parents",
+        button: "two pillows",
+        detail: (perUnit) => `${perUnit} DH each · same parcel`,
+        math: (second, was) => `The 2nd pillow is ${second} instead of ${was}`,
+      },
+    },
     "kenidoux-palma": {
       single: { name: "One device", detail: "For you · device + strap", button: "one device" },
       pair: {

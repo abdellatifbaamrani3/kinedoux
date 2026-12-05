@@ -42,7 +42,8 @@ export function ProductOfferShell({
   const ui = uiCopy(locale);
   const offers = useMemo(() => {
     const own = product.offers.filter((item) => item.showInPicker !== false && !isBundleOffer(item)).slice(0, 2);
-    if (product.slug === "kenidoux-palma") return own;
+    // The full kit (Lumba + Posta + Calma) is not offered on Palma or the test products.
+    if (["kenidoux-palma", "kenidoux-talona", "kenidoux-dorma"].includes(product.slug)) return own;
     return [...own, bundleOffer];
   }, [product, bundleOffer]);
   const [offer, setOffer] = useState(() => defaultOffer(product));

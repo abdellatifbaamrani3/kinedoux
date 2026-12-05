@@ -1,6 +1,12 @@
 import { IMAGES } from "./images";
 
-export type ProductSlug = "kenidoux-lumba" | "kenidoux-posta" | "kenidoux-calma" | "kenidoux-palma";
+export type ProductSlug =
+  | "kenidoux-lumba"
+  | "kenidoux-posta"
+  | "kenidoux-calma"
+  | "kenidoux-palma"
+  | "kenidoux-talona"
+  | "kenidoux-dorma";
 
 export type Offer = {
   id: string;
@@ -818,7 +824,253 @@ const palma: Product = {
     "كينيدو بالما — تدليك الرقبة والكتاف بحزام ويدين ودفء. توصيل مجاني، والخلاص نقداً عند الباب.",
 };
 
-export const PRODUCTS: Product[] = [lumba, posta, calma, palma];
+/**
+ * Test product (Dec 2026): silicone heel cups. Not stocked yet.
+ * The photos are AI images of the generic product. Replace them with real photos once stock arrives.
+ * Comfort wording only. No pain, heel spur or medical claims.
+ * TODO before ads: confirm sizes, washability and colour with the supplier.
+ */
+const talona: Product = {
+  slug: "kenidoux-talona",
+  nameAr: "كينيدو طالونا",
+  nameEn: "Kinédoux Talona™",
+  latinSubtitle: "Kinédoux Talona™ — Talonnettes en gel de silicone",
+  category: "راحة الكعب فالصباط",
+  cardHeading: "كينيدو طالونا — كعبيات سيليكون لراحة الكعب",
+  cardSubheading: "جوج كعبيات من السيليكون الطري كيتحطو داخل الصباط. كل خطوة كتولي أخف على الكعب، وأنت واقف ولا كتمشي.",
+  outcome: "كعب مرتاح فالوقفة والمشي طول النهار",
+  chips: ["سيليكون طري", "داخل أي صباط", "ما كيبانش"],
+  testimonials: [],
+  painScene: "نهار كامل واقف فالخدمة. فالعشية كتحس بالكعب ثقيل مع كل خطوة، وباقي الطريق للدار.",
+  whoFor: ["اللي خدامين واقفين طول النهار", "اللي كيمشيو بزاف", "الواليدين"],
+  whoIcons: ["people", "people", "people"],
+  hasGuide: false,
+  howTitle: "حطها فالصباط، ولبس عادي",
+  finalTitle: "خطوة أخف على الكعب، فنفس الصباط ديالك.",
+  compareTitle: "علاش تختار كينيدو طالونا؟",
+  compareMarket: [],
+  photos: {
+    problem: "/images/talona/standing.webp",
+    solution: "/images/talona/press.webp",
+    how: "/images/talona/shoe.webp",
+    box: "/images/talona/hero.webp",
+  },
+  scarcityBadge: "توصيل مجاني بعد التأكيد · الخلاص نقداً عند الباب",
+  scarcityShort: "توصيل فابور",
+  stock: 0,
+  viewers: 0,
+  price: 129,
+  compareAt: 129,
+  crossSellPrice: 129,
+  crossSellNote: "",
+  offers: [
+    {
+      id: "talona-1",
+      title: "زوج واحد",
+      subtitle: "جوج كعبيات طالونا + التوصيل المجاني",
+      units: 1,
+      price: 129,
+      compareAt: 129,
+      badge: "توصيل مجاني",
+      isDefault: true,
+    },
+    {
+      id: "talona-2",
+      title: "جوج أزواج — ليك وللدار",
+      subtitle: "زوج ليك وزوج لشي حد فالدار. التاني بـ 70 د.م بدل 129، فنفس الكولية.",
+      units: 2,
+      price: 199,
+      compareAt: 258,
+      badge: "هدية للدار",
+    },
+  ],
+  bonuses: [
+    "سيليكون طري كيتعصر تحت الكعب مع كل خطوة",
+    "كيدخل فالسبرديلة وصباط الخدمة",
+    "ما كيبانش من برا",
+    "توصيل مجاني حتى لباب الدار",
+  ],
+  kitTitle: "شنو كيجي فالكولية ديالك؟",
+  kitContents: ["جوج كعبيات كينيدو طالونا (زوج واحد)", "توصيل مجاني حتى لباب الدار"],
+  heroHook: {
+    title: "نهار كامل واقف؟ الكعب ديالك كيستاهل شوية ديال الليونة.",
+    body: "كينيدو طالونا: جوج كعبيات من السيليكون الطري كيتحطو داخل الصباط، باش كل خطوة تكون أخف على الكعب.",
+  },
+  sections: [
+    {
+      kind: "emotional",
+      title: "الخدمة واقف، والكعب هو اللي كيخلص",
+      body: "فالحانوت، فالكوزينة، فالمدرسة ولا فالطريق: الكعب كيهز الوزن ديالك نهار كامل. طالونا كتزيد طبقة طرية بين الكعب والصباط.",
+      bullets: ["كتدخل فالصباط اللي عندك", "طرية تحت الكعب", "ما كتبانش من برا"],
+      image: "/images/talona/standing.webp",
+    },
+    {
+      kind: "science",
+      title: "جل طري كيتعصر تحت الكعب",
+      body: "السيليكون كيتعصر ملي كتحط رجلك وكيرجع لشكلو ملي كترفعها. الحافة الخلفية كتلم الكعب باش تبقى الكعبية فبلاصتها.",
+      bullets: ["وسط طري تحت الكعب", "حافة كتلم الكعب من اللور", "خلية نحل تحت كتشد فالصباط"],
+      image: "/images/talona/press.webp",
+    },
+    {
+      kind: "materials",
+      title: "سيليكون، حافة، وقاع كيشد",
+      body: "اللي كتشوف: كعبية من السيليكون الشفاف، وسطها طري، وحافتها كتلم الكعب.",
+      bullets: [],
+      cards: [
+        { title: "سيليكون طري", latin: "Gel de silicone", body: "كيتعصر تحت الكعب ملي كتمشي." },
+        { title: "حافة خلفية", latin: "Rebord arrière", body: "كتلم الكعب باش ما يزلقش." },
+        { title: "قاع بخلية النحل", latin: "Base alvéolée", body: "كيشد فقاع الصباط." },
+      ],
+      image: "/images/talona/hero.webp",
+    },
+  ],
+  steps: [
+    { title: "حطها فالصباط", body: "دخل الكعبية حتى لآخر الصباط، والحافة لجهة اللور." },
+    { title: "لبس الصباط عادي", body: "رجلك كتجي فوق الجل. إلا حسيتي الصباط ضيق، جربها فصباط أوسع شوية." },
+    { title: "خليها معاك طول النهار", body: "فالخدمة، فالطريق ولا فالدار. إلا حسيتي بشي حاجة ماشي مريحة، حيدها." },
+  ],
+  stepsImage: "/images/talona/shoe.webp",
+  stepsImageAlt: "يد كتدخل كعبية كينيدو طالونا فصباط أبيض",
+  scienceImageAlt: "صبع كيضغط على الجل الطري ديال كعبية طالونا",
+  solutionAlt: "صبع كيضغط على الجل الطري ديال كعبية طالونا",
+  kitImageAlt: "جوج كعبيات كينيدو طالونا من السيليكون الشفاف",
+  comparisonOriginal: [],
+  crossSellPitches: {},
+  gallery: [
+    { src: "/images/talona/hero.webp", label: "الزوج", alt: "جوج كعبيات كينيدو طالونا من السيليكون الشفاف", fit: "cover" },
+    { src: "/images/talona/shoe.webp", label: "فالصباط", alt: "يد كتدخل كعبية طالونا فصباط أبيض", fit: "cover" },
+    { src: "/images/talona/press.webp", label: "الجل", alt: "صبع كيضغط على الجل الطري ديال الكعبية", fit: "cover" },
+    { src: "/images/talona/standing.webp", label: "طول النهار", alt: "امرأة واقفة فالحانوت ديالها", fit: "cover", focus: "center 30%" },
+    { src: "/images/talona/hand.webp", label: "فاليد", alt: "زوج كعبيات طالونا فكف اليد", fit: "cover" },
+  ],
+  image: "/images/talona/hero.webp",
+  metaDescription: "كينيدو طالونا — كعبيات سيليكون طرية كتحطها فالصباط لراحة الكعب. توصيل مجاني، والخلاص نقداً عند الباب.",
+};
+
+/**
+ * Test product (Dec 2026): memory-foam knee pillow for side sleepers. Not stocked yet.
+ * The photos are AI images of the generic product. Replace them with real photos once stock arrives.
+ * Comfort wording only. No sciatica, spine or medical claims.
+ * TODO before ads: confirm size, strap and whether the cover comes off, with the supplier.
+ */
+const dorma: Product = {
+  slug: "kenidoux-dorma",
+  nameAr: "كينيدو دورما",
+  nameEn: "Kinédoux Dorma™",
+  latinSubtitle: "Kinédoux Dorma™ — Coussin entre les genoux",
+  category: "راحة النعاس على الجنب",
+  cardHeading: "كينيدو دورما — مخدة الركابي للنعاس على الجنب",
+  cardSubheading: "مخدة ميموري فوم كتحطها بين الركابي، وحزام كيخليها فبلاصتها وأنت كتقلب فالليل.",
+  outcome: "نعسة على الجنب، والركابي مرتاحين",
+  chips: ["ميموري فوم", "حزام", "بين الركابي"],
+  testimonials: [],
+  painScene: "كتنعس على الجنب، والركابي لاصقين فبعضياتهم، والرجل الفوقانية كتطيح لقدام. كتقلب الليل كامل وما لقيتيش الجلسة.",
+  whoFor: ["اللي كينعسو على الجنب", "اللي كيقلبو بزاف فالليل", "الواليدين"],
+  whoIcons: ["people", "people", "people"],
+  hasGuide: false,
+  howTitle: "حطها بين الركابي، سد الحزام، ونعس",
+  finalTitle: "الركابي فبلاصتهم، والليلة أهدى.",
+  compareTitle: "علاش تختار كينيدو دورما؟",
+  compareMarket: [],
+  photos: {
+    problem: "/images/dorma/problem.webp",
+    solution: "/images/dorma/detail.webp",
+    how: "/images/dorma/sleep.webp",
+    box: "/images/dorma/hero.webp",
+  },
+  scarcityBadge: "توصيل مجاني بعد التأكيد · الخلاص نقداً عند الباب",
+  scarcityShort: "توصيل فابور",
+  stock: 0,
+  viewers: 0,
+  price: 169,
+  compareAt: 169,
+  crossSellPrice: 169,
+  crossSellNote: "",
+  offers: [
+    {
+      id: "dorma-1",
+      title: "مخدة وحدة",
+      subtitle: "كينيدو دورما + الحزام + التوصيل المجاني",
+      units: 1,
+      price: 169,
+      compareAt: 169,
+      badge: "توصيل مجاني",
+      isDefault: true,
+    },
+    {
+      id: "dorma-2",
+      title: "جوج مخدات — ليك وللواليدين",
+      subtitle: "وحدة ليك ووحدة للواليدين. التانية بـ 110 د.م بدل 169، فنفس الكولية.",
+      units: 2,
+      price: 279,
+      compareAt: 338,
+      badge: "هدية للدار",
+    },
+  ],
+  bonuses: [
+    "ميموري فوم كتاخد شكل الركابي",
+    "حزام كيخليها فبلاصتها فالليل",
+    "كتنعس على الجنب والركابي ما كيتلاصقوش",
+    "توصيل مجاني حتى لباب الدار",
+  ],
+  kitTitle: "شنو كيجي فالكولية ديالك؟",
+  kitContents: ["مخدة كينيدو دورما", "الحزام", "توصيل مجاني حتى لباب الدار"],
+  heroHook: {
+    title: "كتنعس على الجنب؟ الركابي ديالك محتاجين بلاصة.",
+    body: "كينيدو دورما: مخدة ميموري فوم بين الركابي، مع حزام باش تبقى فبلاصتها حتى وأنت كتقلب.",
+  },
+  sections: [
+    {
+      kind: "emotional",
+      title: "الليل كامل كتقلب، وما لقيتيش الجلسة",
+      body: "ملي كتنعس على الجنب، الركبة كتحط على الركبة والرجل الفوقانية كتطيح. دورما كتفرق بيناتهم بمخدة طرية.",
+      bullets: ["كتفرق بين الركابي", "الرجل الفوقانية كتبقى فبلاصتها", "كتقلب وهي معاك بالحزام"],
+      image: "/images/dorma/problem.webp",
+    },
+    {
+      kind: "science",
+      title: "ميموري فوم كتاخد شكل الركابي",
+      body: "الفوم كيغطس شوية تحت الركبة وكيرجع لشكلو. الحزام كيتسد على رجل وحدة باش ما تطيحش المخدة فالليل.",
+      bullets: ["فوم كيتبع شكل الركبة", "حزام كيتسد على رجل وحدة", "خفيفة وكتهزها معاك"],
+      image: "/images/dorma/detail.webp",
+    },
+    {
+      kind: "materials",
+      title: "فوم، غطاء، وحزام",
+      body: "اللي كتشوف: مخدة ميموري فوم بشكل الركابي، غطاء ناعم، وحزام.",
+      bullets: [],
+      cards: [
+        { title: "ميموري فوم", latin: "Mousse à mémoire de forme", body: "كتاخد شكل الركابي وكترجع لشكلها." },
+        { title: "غطاء ناعم", latin: "Housse douce", body: "ناعم على الجلد." },
+        { title: "حزام", latin: "Sangle", body: "كيخلي المخدة فبلاصتها وأنت كتقلب." },
+      ],
+      image: "/images/dorma/hero.webp",
+    },
+  ],
+  steps: [
+    { title: "حطها بين الركابي", body: "الجهة العريضة لفوق، والركابي فالبلايص ديالهم." },
+    { title: "سد الحزام", body: "سد الحزام على رجل وحدة باش تبقى المخدة معاك ملي تقلب." },
+    { title: "نعس على الجنب", body: "إلا حسيتي بشي حاجة ماشي مريحة، حيدها." },
+  ],
+  stepsImage: "/images/dorma/sleep.webp",
+  stepsImageAlt: "امرأة ناعسة على الجنب ومخدة كينيدو دورما بين الركابي",
+  scienceImageAlt: "مخدة كينيدو دورما من قريب: الفوم والحزام",
+  solutionAlt: "مخدة كينيدو دورما من قريب: الفوم والحزام",
+  kitImageAlt: "مخدة كينيدو دورما والحزام",
+  comparisonOriginal: [],
+  crossSellPitches: {},
+  gallery: [
+    { src: "/images/dorma/hero.webp", label: "المخدة", alt: "مخدة كينيدو دورما بالحزام ديالها فوق الناموسية", fit: "cover" },
+    { src: "/images/dorma/sleep.webp", label: "فالليل", alt: "امرأة ناعسة على الجنب ومخدة دورما بين الركابي", fit: "cover" },
+    { src: "/images/dorma/detail.webp", label: "الفوم", alt: "الفوم والحزام ديال دورما من قريب", fit: "cover" },
+    { src: "/images/dorma/problem.webp", label: "بلا مخدة", alt: "ناعسة على الجنب والركابي لاصقين", fit: "cover" },
+    { src: "/images/dorma/morning.webp", label: "الصباح", alt: "راجل جالس على الناموسية فالصباح وفيدو مخدة دورما", fit: "cover" },
+  ],
+  image: "/images/dorma/hero.webp",
+  metaDescription: "كينيدو دورما — مخدة ميموري فوم بين الركابي للي كينعسو على الجنب، مع حزام. توصيل مجاني، والخلاص نقداً عند الباب.",
+};
+
+export const PRODUCTS: Product[] = [lumba, posta, calma, palma, talona, dorma];
 export const PRODUCT_MAP: Record<string, Product> = Object.fromEntries(PRODUCTS.map((p) => [p.slug, p]));
 
 export function getProduct(slug: string): Product | undefined {
@@ -858,6 +1110,8 @@ export function crossSellOrder(primary: ProductSlug): ProductSlug[] {
     "kenidoux-posta": ["kenidoux-calma", "kenidoux-lumba"],
     "kenidoux-calma": ["kenidoux-lumba", "kenidoux-posta"],
     "kenidoux-palma": ["kenidoux-lumba", "kenidoux-calma"],
+    "kenidoux-talona": ["kenidoux-palma", "kenidoux-lumba"],
+    "kenidoux-dorma": ["kenidoux-palma", "kenidoux-lumba"],
   };
   return matrix[primary];
 }

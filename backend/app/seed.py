@@ -149,6 +149,70 @@ PRODUCT_SEED: list[dict] = [
             },
         ],
     },
+    {
+        # Test product (Dec 2026): silicone gel heel cups. Comfort wording only.
+        "slug": "kenidoux-talona",
+        "name_ar": "كينيدو طالونا",
+        "name_en": "Kinédoux Talona™",
+        "base_price_mad": 129,
+        "compare_price_mad": 129,
+        "cross_sell_price_mad": 129,
+        "stock_count": 0,
+        "offers_json": [
+            {
+                "id": "talona-1",
+                "title_ar": "زوج واحد",
+                "subtitle_ar": "جوج كعبيات طالونا + التوصيل المجاني",
+                "quantity": 1,
+                "price_mad": 129,
+                "compare_at_mad": 129,
+                "badge_ar": "توصيل مجاني",
+                "is_default": True,
+            },
+            {
+                "id": "talona-2",
+                "title_ar": "جوج أزواج — ليك وللدار",
+                "subtitle_ar": "زوج ليك وزوج لشي حد فالدار. التاني بـ 70 د.م بدل 129، فنفس الكولية.",
+                "quantity": 2,
+                "price_mad": 199,
+                "compare_at_mad": 258,
+                "badge_ar": "هدية للدار",
+                "is_default": False,
+            },
+        ],
+    },
+    {
+        # Test product (Dec 2026): memory-foam knee pillow with strap. Comfort wording only.
+        "slug": "kenidoux-dorma",
+        "name_ar": "كينيدو دورما",
+        "name_en": "Kinédoux Dorma™",
+        "base_price_mad": 169,
+        "compare_price_mad": 169,
+        "cross_sell_price_mad": 169,
+        "stock_count": 0,
+        "offers_json": [
+            {
+                "id": "dorma-1",
+                "title_ar": "مخدة وحدة",
+                "subtitle_ar": "كينيدو دورما + الحزام + التوصيل المجاني",
+                "quantity": 1,
+                "price_mad": 169,
+                "compare_at_mad": 169,
+                "badge_ar": "توصيل مجاني",
+                "is_default": True,
+            },
+            {
+                "id": "dorma-2",
+                "title_ar": "جوج مخدات — ليك وللواليدين",
+                "subtitle_ar": "وحدة ليك ووحدة للواليدين. التانية بـ 110 د.م بدل 169، فنفس الكولية.",
+                "quantity": 2,
+                "price_mad": 279,
+                "compare_at_mad": 338,
+                "badge_ar": "هدية للدار",
+                "is_default": False,
+            },
+        ],
+    },
 ]
 
 
