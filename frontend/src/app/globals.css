@@ -85,6 +85,12 @@ body {
   .kd-section {
     @apply py-16 lg:py-20;
   }
+  /* Below-the-fold block: the browser skips its layout until it nears the screen.
+     Cuts first paint on slow phones; the real height is remembered once seen. */
+  .kd-defer {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 900px;
+  }
   .kd-hero-wrap {
     container-type: inline-size;
     width: 100%;
