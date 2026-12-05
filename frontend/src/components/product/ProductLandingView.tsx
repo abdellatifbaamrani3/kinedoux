@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { Armchair, Monitor, Moon, ShieldCheck, Users } from "lucide-react";
+import { Armchair, Check, Monitor, Moon, ShieldCheck, Users } from "lucide-react";
 
 import { getLocale } from "@/i18n/get-locale";
 import { faqCopy, homeCopy } from "@/i18n/home-copy";
 import { localePath } from "@/i18n/locale";
 import { localizeProduct, localizeProducts } from "@/i18n/products-copy";
 import { uiCopy } from "@/i18n/ui";
+import { pagesCopy } from "@/i18n/pages-copy";
 import { fullKitOffer, type Product, type WhoIcon } from "@/data/products";
 import { CONFIRMATION_PHONE } from "@/data/order-upgrade";
 import { IMAGES } from "@/data/images";
@@ -32,6 +33,7 @@ const WHO_ICON_BY_NAME: Record<WhoIcon, typeof Armchair> = { seat: Armchair, scr
 export async function ProductLandingView({ product: source }: { product: Product }) {
   const locale = await getLocale();
   const ui = uiCopy(locale);
+  const PC = pagesCopy(locale).product;
   const HOME = homeCopy(locale);
   const product = localizeProduct(source, locale);
   const isTest = TEST_PRODUCTS.includes(product.slug);
@@ -77,12 +79,13 @@ export async function ProductLandingView({ product: source }: { product: Product
         <ProductOfferShell
           product={product}
           bundleOffer={bundleOffer}
+          finalKicker={PC.finalKicker}
           finalTitle={product.finalTitle}
           finalSub={HOME.finalCta.sub}
           finalNote={HOME.finalCta.reassurance}
           finalImage={photos.final}
         >
-          <section className="px-4 py-4 lg:px-0">
+          <section className="kd-defer px-4 py-4 lg:px-0">
             <article className="overflow-hidden rounded-2xl border border-brand/10 bg-white">
               <SectionImage {...sectionImageSize(photos.problem)} src={photos.problem} alt={emotional?.title ?? product.nameAr} className="rounded-none" />
               <div className="p-4">
@@ -95,15 +98,18 @@ export async function ProductLandingView({ product: source }: { product: Product
             </article>
           </section>
 
-          <section className="px-4 py-2 lg:px-0">
-            <h2 className="text-kd-h2 font-bold text-brand-dark">{ui.whoTitle}</h2>
+          <section className="px-4 py-4 lg:px-0">
+            <p className="kd-kicker">{PC.whoKicker}</p>
+            <h2 className="mt-1 text-kd-h2 font-bold text-brand-dark">{ui.whoTitle}</h2>
             <ul className="mt-3 grid gap-3 sm:grid-cols-3">
               {product.whoFor.map((line, index) => {
                 const named = product.whoIcons?.[index];
                 const Icon = named ? WHO_ICON_BY_NAME[named] : (WHO_ICONS[index] ?? Moon);
                 return (
-                  <li key={line} className="flex items-center gap-3 rounded-2xl border border-brand/10 bg-white p-4">
-                    <Icon className="h-5 w-5 shrink-0 text-brand" aria-hidden />
+                  <li key={line} className="flex items-center gap-3 rounded-2xl bg-sage/70 p-4 ring-1 ring-brand/10">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white">
+                      <Icon className="h-5 w-5 text-brand" aria-hidden />
+                    </span>
                     <span className="text-kd-secondary font-bold text-brand-dark">{line}</span>
                   </li>
                 );
@@ -111,7 +117,7 @@ export async function ProductLandingView({ product: source }: { product: Product
             </ul>
           </section>
 
-          <section className="px-4 py-4 lg:px-0">
+          <section className="kd-defer px-4 py-4 lg:px-0">
             <article className="overflow-hidden rounded-2xl border border-brand/10 bg-white">
               <SectionImage {...sectionImageSize(photos.solution)} src={photos.solution} alt={product.solutionAlt ?? science?.title ?? product.nameAr} className="rounded-none" />
               <div className="p-4">
@@ -122,8 +128,9 @@ export async function ProductLandingView({ product: source }: { product: Product
             </article>
           </section>
 
-          <section id="how" className="px-4 py-4 lg:px-0">
-            <h2 className="text-kd-h2 font-bold text-brand-dark">{product.howTitle}</h2>
+          <section id="how" className="kd-defer px-4 py-4 lg:px-0">
+            <p className="kd-kicker">{PC.howKicker}</p>
+            <h2 className="mt-1 text-kd-h2 font-bold text-brand-dark">{product.howTitle}</h2>
             <SectionImage
               {...sectionImageSize(photos.how)}
               src={photos.how}
@@ -133,7 +140,7 @@ export async function ProductLandingView({ product: source }: { product: Product
             <ol className="mt-3 grid gap-3">
               {product.steps.map((step, index) => (
                 <li key={step.title} className="flex gap-3 rounded-2xl border border-brand/10 bg-white p-4">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sage text-kd-small font-bold text-brand">{index + 1}</span>
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand text-kd-small font-bold text-white">{index + 1}</span>
                   <span>
                     <span className="block text-kd-h3 font-bold text-brand-dark">{step.title}</span>
                     <span className="kd-copy mt-3 block text-kd-secondary text-muted">{step.body}</span>
@@ -149,7 +156,7 @@ export async function ProductLandingView({ product: source }: { product: Product
           <MidOrderCta />
 
           {photos.heat && photos.heatTitle ? (
-            <section className="px-4 py-4 lg:px-0">
+            <section className="kd-defer px-4 py-4 lg:px-0">
               <article className="overflow-hidden rounded-2xl border border-brand/10 bg-white">
                 <SectionImage {...sectionImageSize(photos.heat)} src={photos.heat} alt={photos.heatTitle} className="rounded-none" />
                 <div className="p-4">
@@ -160,9 +167,10 @@ export async function ProductLandingView({ product: source }: { product: Product
             </section>
           ) : null}
 
-          <section id="kit" className="px-4 py-4 lg:px-0">
+          <section id="kit" className="kd-defer px-4 py-4 lg:px-0">
             <div className="overflow-hidden rounded-2xl border border-brand/10 bg-white p-4">
-              <h2 className="text-kd-h2 font-bold text-brand-dark">{materials?.title ?? ui.materialsEyebrow}</h2>
+              <p className="kd-kicker">{PC.kitKicker}</p>
+              <h2 className="mt-1 text-kd-h2 font-bold text-brand-dark">{materials?.title ?? ui.materialsEyebrow}</h2>
               {materials?.body ? <p className="kd-copy mt-3 text-kd-secondary text-muted">{materials.body}</p> : null}
               {materials?.cards ? (
                 <ul className="mt-4 grid gap-3">
@@ -185,7 +193,8 @@ export async function ProductLandingView({ product: source }: { product: Product
               />
               <ul className="grid gap-3">
                 {product.kitContents.map((item) => (
-                  <li key={item} className="text-kd-body text-brand-dark">
+                  <li key={item} className="flex items-start gap-2 text-kd-body text-brand-dark">
+                    <Check className="mt-1 h-4 w-4 shrink-0 text-brand" aria-hidden />
                     {item}
                   </li>
                 ))}
@@ -194,8 +203,9 @@ export async function ProductLandingView({ product: source }: { product: Product
           </section>
 
           {product.comparisonOriginal.length > 0 ? (
-          <section id="comparison" className="px-4 py-4 lg:px-0">
-            <h2 className="text-kd-h2 font-bold text-brand-dark">{product.compareTitle}</h2>
+          <section id="comparison" className="kd-defer px-4 py-4 lg:px-0">
+            <p className="kd-kicker">{PC.compareKicker}</p>
+            <h2 className="mt-1 text-kd-h2 font-bold text-brand-dark">{product.compareTitle}</h2>
             <ul className="mt-3 grid gap-3">
               {product.comparisonOriginal.map((row, index) => (
                 <li key={row} className="rounded-2xl border border-brand/10 bg-white p-4">
@@ -215,22 +225,31 @@ export async function ProductLandingView({ product: source }: { product: Product
 
           <MidOrderCta />
 
-          <section id="delivery" className="px-4 py-4 lg:px-0">
-            <h2 className="text-kd-h2 font-bold text-brand-dark">{ui.confirmTitle}</h2>
-            <ol className="mt-3 grid gap-3">
-              {confirmSteps.map((step, index) => (
-                <li key={step.title} className="rounded-2xl border border-brand/10 bg-white p-4">
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-sage text-kd-small font-bold text-brand">{index + 1}</span>
-                  <h3 className="mt-3 text-kd-h3 font-bold text-brand-dark">{step.title}</h3>
-                  <p className="kd-copy mt-3 text-kd-secondary text-muted">{step.body}</p>
-                </li>
-              ))}
-            </ol>
+          <section id="delivery" className="kd-defer px-4 py-4 lg:px-0">
+            <div className="rounded-2xl bg-brand-dark p-5 md:p-6">
+              <p className="kd-kicker text-leaf">{ui.confirmKicker}</p>
+              <h2 className="mt-1 text-kd-h2 font-bold text-white">{ui.confirmTitle}</h2>
+              <ol className="mt-4 grid gap-3">
+                {confirmSteps.map((step, index) => (
+                  <li key={step.title} className="flex gap-3 rounded-2xl bg-white/5 p-4 ring-1 ring-white/10">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-action font-sans text-kd-small font-bold text-white">
+                      {index + 1}
+                    </span>
+                    <span>
+                      <span className="block text-kd-h3 font-bold text-white">{step.title.replace(/^\d+\.\s*/, "")}</span>
+                      <span className="kd-copy mt-2 block text-kd-secondary text-white/75">{step.body}</span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </section>
 
-          <ProductProof title={ui.proofTitle} items={product.testimonials} />
+          <div className="kd-defer">
+            <ProductProof title={ui.proofTitle} items={product.testimonials} />
+          </div>
 
-          <section className="px-4 py-4 lg:px-0">
+          <section className="kd-defer px-4 py-4 lg:px-0">
             <article className="overflow-hidden rounded-2xl border border-brand/10 bg-white">
               <SectionImage
                 {...sectionImageSize(IMAGES.home.unboxing)}
@@ -248,7 +267,9 @@ export async function ProductLandingView({ product: source }: { product: Product
             </article>
           </section>
 
-          <FaqAccordion className="!py-8 lg:!py-10" items={faqs} title={ui.faqTitle} subtitle={ui.faqSub} />
+          <div className="kd-defer">
+            <FaqAccordion className="!py-8 lg:!py-10" items={faqs} title={ui.faqTitle} subtitle={ui.faqSub} />
+          </div>
           <p className="bg-alabaster px-4 pb-8 text-center lg:px-0">
             <WhatsAppAskLink product={product} className="text-kd-secondary font-bold text-brand">
               {ui.faqWhatsapp}
@@ -256,6 +277,7 @@ export async function ProductLandingView({ product: source }: { product: Product
           </p>
 
           <ProductCrossSell
+            kicker={PC.lineKicker}
             products={related}
             heading={crossSellCopy.title}
             sub={crossSellCopy.sub}
@@ -282,7 +304,7 @@ export async function HonestyBox({ extra }: { extra?: string } = {}) {
   const locale = await getLocale();
   const ui = uiCopy(locale);
   return (
-    <section id="safety" className="px-4 pb-28 pt-2 lg:px-8 lg:pb-16">
+    <section id="safety" className="kd-defer px-4 pb-28 pt-2 lg:px-8 lg:pb-16">
       <div className="mx-auto max-w-6xl rounded-2xl border border-brand/10 bg-white p-4">
         <div className="flex items-center gap-2">
           <ShieldCheck className="h-5 w-5 text-brand" aria-hidden />

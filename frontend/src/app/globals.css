@@ -87,6 +87,12 @@ body {
   }
   /* Below-the-fold block: the browser skips its layout until it nears the screen.
      Cuts first paint on slow phones; the real height is remembered once seen. */
+  /* Arabic letters join, so the Latin letter-spacing on kickers would break the words apart. */
+  [dir="rtl"] .kd-kicker {
+    font-family: inherit;
+    font-size: 13px;
+    letter-spacing: 0;
+  }
   .kd-defer {
     content-visibility: auto;
     contain-intrinsic-size: auto 900px;

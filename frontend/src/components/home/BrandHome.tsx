@@ -16,14 +16,14 @@ function Arrow({ locale, className }: { locale: Locale; className?: string }) {
 }
 
 /** Brand promise as the page's h1, with four plain facts under the banner. */
-export function BrandFacts({ locale }: { locale: Locale }) {
+export function BrandFacts({ locale, headingAs: Heading = "h1" }: { locale: Locale; headingAs?: "h1" | "h2" }) {
   const c = brandHomeCopy(locale);
   return (
     <section className="border-b border-brand/10 bg-alabaster">
       <div className="kd-container grid items-center gap-6 py-8 lg:grid-cols-[1fr_1.2fr] lg:py-10">
         <div>
           <p className="kd-kicker">{c.hero.kicker}</p>
-          <h1 className="mt-2 text-balance text-2xl font-bold leading-snug text-brand-dark md:text-3xl">{c.hero.title}</h1>
+          <Heading className="mt-2 text-balance text-2xl font-bold leading-snug text-brand-dark md:text-3xl">{c.hero.title}</Heading>
         </div>
         <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-brand/10 ring-1 ring-brand/10 sm:grid-cols-4">
           {c.hero.facts.map((f) => (
@@ -116,14 +116,14 @@ export function OrderSteps({ locale }: { locale: Locale }) {
 }
 
 /** Closing band that sends people back to the needs grid. */
-export function BrandClosing({ locale }: { locale: Locale }) {
+export function BrandClosing({ locale, href = "#needs" }: { locale: Locale; href?: string }) {
   const c = brandHomeCopy(locale);
   return (
     <section className="bg-sage py-20 lg:py-24">
       <div className="kd-container text-center">
         <h2 className="kd-h2 text-brand-dark">{c.closing.title}</h2>
         <p className="mx-auto mt-4 max-w-lg text-lg text-muted">{c.closing.sub}</p>
-        <a href="#needs" className="kd-cta mx-auto mt-8 sm:w-auto">
+        <a href={href} className="kd-cta mx-auto mt-8 sm:w-auto">
           {c.closing.cta}
         </a>
         <p className="mt-5 text-sm text-muted">{c.closing.reassurance}</p>

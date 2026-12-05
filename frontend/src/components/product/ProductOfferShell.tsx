@@ -23,6 +23,7 @@ export function ProductOfferShell({
   product,
   bundleOffer,
   children,
+  finalKicker,
   finalTitle,
   finalSub,
   finalNote,
@@ -31,6 +32,7 @@ export function ProductOfferShell({
   product: Product;
   bundleOffer: Offer;
   children: ReactNode;
+  finalKicker?: string;
   finalTitle: string;
   finalSub: string;
   finalNote: string;
@@ -156,17 +158,18 @@ export function ProductOfferShell({
         <div className="min-w-0 lg:col-start-1 lg:row-start-2">{children}</div>
       </div>
 
-      <section className="px-4 py-8 lg:px-8">
-        <div className="mx-auto max-w-6xl overflow-hidden rounded-2xl border border-brand/10 bg-white text-center">
+      <section className="kd-defer px-4 py-8 lg:px-8">
+        <div className="mx-auto max-w-6xl overflow-hidden rounded-2xl bg-sage text-center ring-1 ring-brand/15 lg:grid lg:grid-cols-2 lg:items-center lg:text-start">
           {finalImage ? (
             <SectionImage {...sectionImageSize(finalImage)} src={finalImage} alt={finalTitle} className="rounded-none" />
           ) : null}
-          <div className="px-5 py-8">
-          <h2 className="text-kd-h2 font-bold text-brand-dark">{finalTitle}</h2>
-          <p className="mx-auto mt-3 max-w-[36em] text-kd-secondary text-muted">{finalSub}</p>
+          <div className="px-5 py-8 lg:px-10">
+          {finalKicker ? <p className="kd-kicker">{finalKicker}</p> : null}
+          <h2 className="mt-1 text-kd-h2 font-bold text-brand-dark">{finalTitle}</h2>
+          <p className="mx-auto mt-3 max-w-[36em] text-kd-secondary text-muted lg:mx-0">{finalSub}</p>
           <button
             type="button"
-            className="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-action px-6 text-kd-button font-bold text-white hover:bg-action-hover sm:w-auto sm:px-10"
+            className="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-action px-6 text-kd-button font-bold text-white shadow-lift hover:bg-action-hover sm:w-auto sm:px-10"
             onClick={scrollToForm}
           >
             {offerOrderText(product, offer, locale)}

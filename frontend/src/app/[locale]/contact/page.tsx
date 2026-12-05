@@ -5,6 +5,10 @@ import { localeFromParams } from "@/i18n/get-locale";
 import { contactCopy, faqCopy } from "@/i18n/home-copy";
 import { uiCopy } from "@/i18n/ui";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
+import { TrustBar } from "@/components/home/TrustBar";
+import { PageHero } from "@/components/ui/PageHero";
+import { pagesCopy } from "@/i18n/pages-copy";
+import { whatsappLink } from "@/lib/utils";
 import { SocialLinks } from "@/components/layout/SocialLinks";
 import { ContactForm } from "./ContactForm";
 
@@ -22,14 +26,23 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
   const locale = await localeFromParams(params);
   const CONTACT = contactCopy(locale);
   const ui = uiCopy(locale);
+  const P = pagesCopy(locale).contact;
   return (
     <>
-      <header className="kd-container py-12">
-        <p className="kd-kicker mb-3">Casablanca · 09:00–21:00</p>
-        <h1 className="kd-h1">{CONTACT.heroTitle}</h1>
-        <p className="mt-4 max-w-2xl text-lg leading-8 text-muted">{CONTACT.heroSubtitle}</p>
-      </header>
-      <section className="kd-container grid gap-6 pb-8 md:grid-cols-3">
+      <PageHero
+        kicker={P.kicker}
+        title={CONTACT.heroTitle}
+        sub={CONTACT.heroSubtitle}
+        image="/images/about-trust-2.webp"
+        imageAlt={CONTACT.heroTitle}
+        focus="50% 40%"
+        ctas={[
+          { label: P.wa, href: whatsappLink(ui.whatsappMessage), external: true, tone: "whatsapp" },
+          { label: P.form, href: "#message", tone: "outline" },
+        ]}
+      />
+      <TrustBar />
+      <section className="kd-container grid gap-4 py-10 md:grid-cols-3 md:gap-6">
         {CONTACT.cards.map((c, i) => {
           const Icon = ICONS[i] ?? Phone;
           return (
@@ -45,10 +58,12 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
         <p className="mb-3 text-sm font-bold text-brand-dark">{ui.follow}</p>
         <SocialLinks locale={locale} />
       </section>
-      <section className="kd-container pb-8">
+      <section id="message" className="kd-container scroll-mt-24 pb-12">
         <ContactForm />
       </section>
-      <FaqAccordion items={faqCopy(locale)} title={ui.faqTitle} subtitle={ui.faqSub} />
+      <div className="kd-defer">
+        <FaqAccordion items={faqCopy(locale)} title={ui.faqTitle} subtitle={ui.faqSub} />
+      </div>
     </>
   );
 }

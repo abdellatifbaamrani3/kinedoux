@@ -131,7 +131,7 @@ const ar = {
   collectionsKicker: "راحة الظهر والوقفة",
   collectionsTitle: "منتجات كينيدو",
   collectionsBody:
-    "حزام هوائي لأسفل الظهر، وقفة خفيفة مع وسادة رقبة، كاسات دافئة مسائية، وتدليك للرقبة والكتاف. كل العروض بالتوصيل المجاني، التأكيد من الدار البيضاء، والثمن فالصفحة هو الثمن عند الباب.",
+    "حزام هوائي لأسفل الظهر، وقفة خفيفة مع وسادة رقبة، كاسات دافئة مسائية، تدليك للرقبة والكتاف، كعبيات للصباط ومخدة للركابي. كل العروض بالتوصيل المجاني، التأكيد من الدار البيضاء، والثمن فالصفحة هو الثمن عند الباب.",
   reviewsLine: (count: number) => `آراء زبناء من المغرب${count > 0 ? ` · ${count} مكتوبة` : ""}`,
   starsOf: (rating: number) => `${rating} من 5`,
   confirmKicker: "تأكيد من الدار البيضاء",
@@ -356,7 +356,7 @@ const fr: typeof ar = {
   collectionsKicker: "Confort du dos et posture",
   collectionsTitle: "Les produits Kinédoux",
   collectionsBody:
-    "Ceinture à air pour le bas du dos, posture légère avec coussin de nuque, coupelles chaudes le soir, et massage de la nuque. Livraison offerte, confirmation depuis Casablanca, et le prix de la page est le prix à la porte.",
+    "Ceinture à air pour le bas du dos, posture légère avec coussin de nuque, coupelles chaudes le soir, massage de la nuque, talonnettes et coussin pour les genoux. Livraison offerte, confirmation depuis Casablanca, et le prix de la page est le prix à la porte.",
   reviewsLine: (count: number) => `Avis de clients au Maroc${count > 0 ? ` · ${count} écrits` : ""}`,
   starsOf: (rating: number) => `${rating} sur 5`,
   confirmKicker: "Confirmation depuis Casablanca",
@@ -581,7 +581,7 @@ const en: typeof ar = {
   collectionsKicker: "Back comfort and posture",
   collectionsTitle: "The Kinédoux products",
   collectionsBody:
-    "An air belt for the lower back, light posture support with a neck cushion, warm evening cups, and a neck-and-shoulder massage. Free delivery, a call from Casablanca, and the price on the page is the price at the door.",
+    "An air belt for the lower back, light posture support with a neck cushion, warm evening cups, a neck-and-shoulder massager, heel cups and a knee pillow. Free delivery, a call from Casablanca, and the price on the page is the price at the door.",
   reviewsLine: (count: number) => `Customer notes from Morocco${count > 0 ? ` · ${count} written` : ""}`,
   starsOf: (rating: number) => `${rating} out of 5`,
   confirmKicker: "Confirmed from Casablanca",

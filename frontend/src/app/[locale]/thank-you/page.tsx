@@ -12,6 +12,7 @@ import { useLocale } from "@/i18n/locale-context";
 import { localePath } from "@/i18n/locale";
 import { money } from "@/i18n/money";
 import { uiCopy } from "@/i18n/ui";
+import { pagesCopy } from "@/i18n/pages-copy";
 import { api, type ApiOrder, type ApiOrderPublic } from "@/lib/api";
 import { fireBrowserPurchase } from "@/lib/tracking";
 import { whatsappLink } from "@/lib/utils";
@@ -20,6 +21,7 @@ import { useCartStore } from "@/store/useCartStore";
 function ThankYouInner() {
   const locale = useLocale();
   const ui = uiCopy(locale);
+  const T = pagesCopy(locale).thanks;
   const params = useSearchParams();
   const orderId = params.get("order_id");
   const last = useCartStore((s) => s.lastConfirmedOrder);
@@ -111,116 +113,135 @@ function ThankYouInner() {
     }
   }
 
-  return (
-    <section className="bg-alabaster">
-      <div className="kd-container max-w-xl py-12 text-center md:py-16">
-        <p className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-sage text-3xl text-brand">✓</p>
-        <h1 className="kd-h1 mt-4">{first ? ui.thanksNamed(first) : ui.thanksTitle}</h1>
+  const callTitle = CONFIRMATION_PHONE ? ui.thanksCallFrom(CONFIRMATION_PHONE) : ui.thanksCall;
 
-        {number || preview ? (
-          <div className="kd-card mx-auto mt-8 p-4 text-start">
-            <div className="flex gap-3">
-              {thumb ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={thumb} alt="" className="h-16 w-16 shrink-0 rounded-xl object-cover" />
-              ) : null}
-              <div>
-                {offerName ? <p className="text-kd-h3 font-bold text-brand-dark">{offerName}</p> : null}
-                {number ? <p className="mt-1 font-sans text-kd-small font-medium tabular-nums text-muted">{number}</p> : null}
+  return (
+    <>
+      <section className="bg-brand-dark">
+        <div className="kd-container max-w-xl py-10 text-center md:py-14">
+          <p className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-leaf text-2xl font-bold text-brand-dark" aria-hidden>
+            ✓
+          </p>
+          <h1 className="mt-4 text-balance text-3xl font-bold leading-tight text-white md:text-4xl">
+            {first ? ui.thanksNamed(first) : ui.thanksTitle}
+          </h1>
+
+          {number || preview ? (
+            <div className="mx-auto mt-6 rounded-2xl bg-white p-4 text-start">
+              <p className="kd-kicker">{T.orderKicker}</p>
+              <div className="mt-2 flex gap-3">
+                {thumb ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={thumb} alt="" className="h-16 w-16 shrink-0 rounded-xl object-cover" />
+                ) : null}
+                <div>
+                  {offerName ? <p className="text-kd-h3 font-bold text-brand-dark">{offerName}</p> : null}
+                  {number ? <p className="mt-1 font-sans text-kd-small font-medium tabular-nums text-muted">{number}</p> : null}
+                </div>
               </div>
+              {total != null ? (
+                <p className="mt-4 border-t border-brand/10 pt-4 text-kd-secondary font-bold text-brand-dark">
+                  {ui.thanksSummary(total.toLocaleString("en-US"))}
+                </p>
+              ) : null}
             </div>
-            {total != null ? (
-              <p className="mt-4 border-t border-brand/10 pt-4 text-kd-secondary font-bold text-brand-dark">
-                {ui.thanksSummary(total.toLocaleString("en-US"))}
-              </p>
+          ) : (
+            <p className="mt-6 text-sm text-white/80">{ui.orderMissing}</p>
+          )}
+        </div>
+      </section>
+
+      <section className="bg-alabaster">
+        <div className="kd-container max-w-xl py-8 md:py-10">
+          <div className="rounded-2xl border-2 border-action bg-white p-5 text-start shadow-card">
+            <p className="kd-kicker text-action">{T.callKicker}</p>
+            <h2 className="mt-2 text-kd-h2 font-bold text-brand-dark">{T.callTitle}</h2>
+            <p className="mt-2 text-kd-secondary font-bold text-brand-dark">{callTitle}</p>
+            <p className="mt-2 text-kd-secondary text-muted">{ui.thanksAnswer}</p>
+            {CONFIRMATION_PHONE ? (
+              <button type="button" className="kd-cta mt-4" onClick={() => downloadVCard(CONFIRMATION_PHONE)}>
+                {ui.thanksSave}
+              </button>
             ) : null}
           </div>
-        ) : (
-          <p className="mt-6 text-sm text-muted">{ui.orderMissing}</p>
-        )}
 
-        {offers.length ? (
-          <div className="mt-6 text-start">
-            <p className="text-sm font-extrabold text-brand">{ui.thanksUpsellKicker}</p>
-            <div className="mt-3 space-y-3">
-              {offers.map((offer) => {
-                const copy = ui.thanksUpsellOffers[offer.product_slug as keyof typeof ui.thanksUpsellOffers];
-                if (!copy) return null;
-                const image = getProduct(offer.product_slug)?.image;
-                return (
-                  <div key={offer.product_slug} className="kd-card p-4">
-                    <div className="flex gap-4">
-                      {image ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={image} alt={copy.title} className="h-24 w-24 shrink-0 rounded-xl object-cover" />
-                      ) : null}
-                      <div>
-                        <p className="font-extrabold text-brand-dark">{copy.title}</p>
-                        <p className="mt-1 text-sm leading-7 text-muted">{copy.body}</p>
-                        <p className="mt-2 text-lg font-extrabold tabular-nums text-brand">
-                          +{money(offer.price_mad, locale)}
-                          <span className="ms-2 text-sm font-medium text-muted line-through">
-                            {money(offer.compare_at_mad, locale)}
-                          </span>
-                        </p>
+          {offers.length ? (
+            <div className="mt-8 text-start">
+              <p className="kd-kicker">{ui.thanksUpsellKicker}</p>
+              <div className="mt-3 space-y-3">
+                {offers.map((offer) => {
+                  const copy = ui.thanksUpsellOffers[offer.product_slug as keyof typeof ui.thanksUpsellOffers];
+                  if (!copy) return null;
+                  const image = getProduct(offer.product_slug)?.image;
+                  return (
+                    <div key={offer.product_slug} className="kd-card p-4">
+                      <div className="flex gap-4">
+                        {image ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={image} alt={copy.title} className="h-24 w-24 shrink-0 rounded-xl object-cover" />
+                        ) : null}
+                        <div>
+                          <p className="font-extrabold text-brand-dark">{copy.title}</p>
+                          <p className="mt-1 text-sm leading-7 text-muted">{copy.body}</p>
+                          <p className="mt-2 text-lg font-extrabold tabular-nums text-brand">
+                            +{money(offer.price_mad, locale)}
+                            <span className="ms-2 text-sm font-medium text-muted line-through">
+                              {money(offer.compare_at_mad, locale)}
+                            </span>
+                          </p>
+                        </div>
                       </div>
+                      <button
+                        type="button"
+                        className="kd-cta mt-4"
+                        disabled={busySlug != null}
+                        onClick={() => void addUpsell(offer.product_slug)}
+                      >
+                        {busySlug === offer.product_slug
+                          ? ui.thanksUpsellBusy
+                          : ui.thanksUpsellYes(money(offer.price_mad, locale))}
+                      </button>
                     </div>
-                    <button
-                      type="button"
-                      className="kd-cta mt-4"
-                      disabled={busySlug != null}
-                      onClick={() => void addUpsell(offer.product_slug)}
-                    >
-                      {busySlug === offer.product_slug
-                        ? ui.thanksUpsellBusy
-                        : ui.thanksUpsellYes(money(offer.price_mad, locale))}
-                    </button>
-                  </div>
-                );
-              })}
+                  );
+                })}
+              </div>
+              <p className="mt-3 text-sm leading-7 text-muted">{addState === "failed" ? ui.thanksUpsellFail : ui.thanksUpsellNote}</p>
             </div>
-            <p className="mt-3 text-sm leading-7 text-muted">{addState === "failed" ? ui.thanksUpsellFail : ui.thanksUpsellNote}</p>
-          </div>
-        ) : null}
-
-        {addState === "added" ? <p className="mt-4 text-sm font-bold text-brand">{ui.thanksUpsellAdded}</p> : null}
-
-        <ThankYouUpsell productSlug={firstItem?.product_slug} />
-
-        <h2 className="mt-8 text-start text-kd-h2 font-bold text-brand-dark">{ui.thanksNow}</h2>
-        <ol className="mt-3 space-y-3 text-start">
-          {ui.thanksSteps.map((step, i) => {
-            const title = i === 0 && CONFIRMATION_PHONE ? ui.thanksCallFrom(CONFIRMATION_PHONE) : i === 0 ? ui.thanksCall : step.title;
-            return (
-              <li key={step.title} className="flex gap-3 rounded-2xl bg-white p-4 ring-1 ring-brand/10">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sage text-sm font-extrabold text-brand">
-                  {i + 1}
-                </span>
-                <span>
-                  <span className="block font-extrabold text-brand-dark">{title}</span>
-                  {step.body ? <span className="mt-1 block text-sm leading-7 text-muted">{step.body}</span> : null}
-                </span>
-              </li>
-            );
-          })}
-        </ol>
-
-        <div className="mt-8 flex flex-col gap-3">
-          {CONFIRMATION_PHONE ? (
-            <button type="button" className="kd-cta-secondary" onClick={() => downloadVCard(CONFIRMATION_PHONE)}>
-              {ui.thanksSave}
-            </button>
           ) : null}
-          <a href={wa} className="kd-cta bg-wa text-brand-dark hover:bg-[#1ebe5d]">
-            {ui.thanksWa}
-          </a>
-          <p className="text-kd-secondary font-bold text-brand-dark">{ui.thanksAnswer}</p>
-          <Link href={localePath("/", locale)} className="kd-cta-secondary">
-            {ui.thanksHome}
-          </Link>
+
+          {addState === "added" ? <p className="mt-4 text-sm font-bold text-brand">{ui.thanksUpsellAdded}</p> : null}
+
+          <ThankYouUpsell productSlug={firstItem?.product_slug} />
+
+          <h2 className="mt-10 text-kd-h2 font-bold text-brand-dark">{ui.thanksNow}</h2>
+          <ol className="mt-3 space-y-3">
+            {ui.thanksSteps.map((step, i) => {
+              const title = i === 0 ? callTitle : step.title;
+              return (
+                <li key={step.title} className="flex gap-3 rounded-2xl bg-white p-4 ring-1 ring-brand/10">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-action text-sm font-bold text-white">
+                    {i + 1}
+                  </span>
+                  <span>
+                    <span className="block font-extrabold text-brand-dark">{title}</span>
+                    {step.body ? <span className="mt-1 block text-sm leading-7 text-muted">{step.body}</span> : null}
+                  </span>
+                </li>
+              );
+            })}
+          </ol>
+
+          <div className="mt-8 flex flex-col gap-3">
+            <a href={wa} className="kd-cta bg-wa text-brand-dark hover:bg-[#1ebe5d]">
+              {ui.thanksWa}
+            </a>
+            <Link href={localePath("/", locale)} className="kd-cta-secondary">
+              {ui.thanksHome}
+            </Link>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }
 

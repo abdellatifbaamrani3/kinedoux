@@ -14,6 +14,29 @@ function offers(locale: "fr" | "en", rows: Array<{ title: string; subtitle: stri
 
 const FR = {
   "kenidoux-lumba": {
+    painScene:
+      "Des heures sur la chaise ou au volant, et en vous levant, le bas du dos est lourd. Vous n’êtes pas seul : c’est le cas de beaucoup de gens qui travaillent assis.",
+    whoFor: ["Les chauffeurs et ceux qui travaillent assis", "Ceux qui se fatiguent dans la journée", "Les parents : simple à utiliser"],
+    howTitle: "3 étapes simples, 10 minutes par jour",
+    finalTitle: "Votre dos travaille avec vous. Donnez-lui un vrai soutien aujourd’hui.",
+    compareTitle: "Pourquoi choisir Kinédoux plutôt qu’une ceinture du marché ?",
+    compareMarket: [
+      "Matière fine qui se détend et perd l’air",
+      "Sans guide en darija et sans suivi",
+      "Sans échange clair",
+      "Une seule taille, peu confortable",
+      "Une pub générique, sans suivi après la commande",
+    ],
+    stepsImageAlt: "Le guide illustré Kinédoux en darija — 3 étapes",
+    kitImageAlt: "Dans la boîte : la ceinture, la pompe, la rallonge et le guide",
+    gallery: [
+      { alt: "Un commerçant porte la ceinture Kinédoux Lumba et tient la pompe" },
+      { alt: "Kinédoux Lumba avant et après le gonflage — les colonnes d’air se lèvent" },
+      { alt: "Une femme porte la ceinture Kinédoux Lumba au salon" },
+      { alt: "Un chauffeur porte la ceinture Kinédoux Lumba en voiture" },
+      { alt: "Dans la boîte : la ceinture, la pompe, la rallonge et le guide" },
+      { alt: "Le guide illustré Kinédoux en darija — 3 étapes" },
+    ],
     nameAr: "Kinédoux Lumba",
     category: "Confort du bas du dos",
     cardHeading: "Kinédoux Lumba — ceinture du bas du dos",
@@ -80,6 +103,18 @@ const FR = {
     metaDescription: "Kinédoux Lumba — ceinture à air pour le bas du dos. Livraison offerte, confirmation depuis Casablanca, paiement à la porte.",
   },
   "kenidoux-posta": {
+    painScene: "Toute la journée devant l’écran, la nuque et les épaules s’alourdissent sans qu’on s’en rende compte. Le soir, la fatigue se voit.",
+    whoFor: ["Ceux qui travaillent sur ordinateur", "Les étudiants", "Ceux qui veulent une posture droite sans ceinture rigide"],
+    howTitle: "Le jour il vous rappelle, le soir le coussin détend la nuque",
+    finalTitle: "Tenez-vous droit, à l’aise, et sans que rien ne se voie sous les vêtements",
+    compareTitle: "Pourquoi choisir Posta plutôt qu’une ceinture rigide ?",
+    compareMarket: [
+      "Des sangles dures sous les bras",
+      "Sans guide en darija et sans suivi",
+      "Sans échange clair",
+      "Aucun suivi après la commande",
+      "Une pub générique, sans suivi après la commande",
+    ],
     nameAr: "Kinédoux Posta",
     category: "Posture légère et confort de la nuque",
     cardHeading: "Kinédoux Posta — posture et nuque",
@@ -146,6 +181,18 @@ const FR = {
     metaDescription: "Kinédoux Posta — rappel de posture léger. Livraison offerte au Maroc et paiement à la réception.",
   },
   "kenidoux-calma": {
+    painScene: "Le travail, les enfants et la maison laissent les épaules et le dos tendus. Et la hijama traditionnelle, c’est le désordre et la peur des marques.",
+    whoFor: ["Les mamans après une longue journée", "Ceux qui aiment la hijama sans incision", "Avant de dormir, pour se détendre"],
+    howTitle: "15 minutes avant de dormir",
+    finalTitle: "Sans incision, sans feu et sans désordre.",
+    compareTitle: "Pourquoi choisir Calma, sans feu et sans incision ?",
+    compareMarket: [
+      "La hijama traditionnelle demande du feu et des incisions",
+      "Sans guide en darija et sans suivi",
+      "Sans échange clair",
+      "Ventouse fixe, sans bouton pour la relâcher",
+      "Une pub générique, sans suivi après la commande",
+    ],
     nameAr: "Kinédoux Calma",
     category: "Rituel du soir",
     cardHeading: "Kinédoux Calma — ventouses chaudes, sans marque",
@@ -213,8 +260,16 @@ const FR = {
     metaDescription: "Kinédoux Calma — ventouses chaudes pour le soir, sans marque et sans feu. Livraison offerte et paiement à la réception.",
   },
   "kenidoux-palma": {
+    painScene: "La tête penchée sur le téléphone, les épaules lourdes après la journée assise. On voudrait juste des mains qui pétrissent la nuque.",
+    whoFor: ["Ceux qui travaillent devant un écran", "Les parents", "Ceux qui se détendent assis ou allongés"],
+    howTitle: "Posez-le, serrez la sangle, et détendez-vous assis ou allongé",
+    finalTitle: "Assis ou allongé. La sangle tient l’appareil en place.",
     nameAr: "Kinédoux Palma",
     category: "Confort de la nuque",
+    photos: {
+      heatTitle: "De la chaleur sur la face qui touche l’épaule",
+      heatBody: "La face interne chauffe doucement, et la chaleur se voit.",
+    },
     cardHeading: "Kinédoux Palma — nuque et épaules",
     cardSubheading:
       "Il se fixe à la nuque avec la sangle. Les mains pétrissent les épaules, avec de la chaleur sur la face interne, assis ou allongé.",
@@ -480,6 +535,29 @@ const FR = {
 
 const EN = {
   "kenidoux-lumba": {
+    painScene:
+      "Hours in a chair or behind the wheel, and when you stand up the lower back feels heavy. You’re not alone: it happens to many people who work sitting down.",
+    whoFor: ["Drivers and people who work sitting down", "People who get tired through the day", "Parents: easy to use"],
+    howTitle: "3 simple steps, 10 minutes a day",
+    finalTitle: "Your back works with you. Give it real support today.",
+    compareTitle: "Why choose Kinédoux over a regular market belt?",
+    compareMarket: [
+      "Thin material that loosens and loses air",
+      "No Darija guide and no follow-up",
+      "No clear exchange",
+      "One size, uncomfortable",
+      "A generic ad, with no follow-up after ordering",
+    ],
+    stepsImageAlt: "The illustrated Kinédoux guide in Darija — 3 steps",
+    kitImageAlt: "In the box: the belt, the pump, the extension and the guide",
+    gallery: [
+      { alt: "A shopkeeper wearing the Kinédoux Lumba belt, holding the pump" },
+      { alt: "Kinédoux Lumba before and after inflating — the air columns rise" },
+      { alt: "A woman wearing the Kinédoux Lumba belt in the living room" },
+      { alt: "A driver wearing the Kinédoux Lumba belt in the car" },
+      { alt: "In the box: the belt, the pump, the extension and the guide" },
+      { alt: "The illustrated Kinédoux guide in Darija — 3 steps" },
+    ],
     nameAr: "Kinédoux Lumba",
     category: "Lower-back comfort",
     cardHeading: "Kinédoux Lumba — lower-back belt",
@@ -546,6 +624,18 @@ const EN = {
     metaDescription: "Kinédoux Lumba — air belt for lower-back comfort. Free delivery, confirmation from Casablanca, pay at the door.",
   },
   "kenidoux-posta": {
+    painScene: "All day at the screen, the neck and shoulders get heavy without you noticing. By evening, the tiredness shows.",
+    whoFor: ["People who work at a computer", "Students", "Anyone who wants good posture without a stiff brace"],
+    howTitle: "By day it reminds you, by night the cushion relaxes the neck",
+    finalTitle: "Stand tall, comfortable, with nothing showing under your clothes",
+    compareTitle: "Why choose Posta over a stiff brace?",
+    compareMarket: [
+      "Hard straps under the arms",
+      "No Darija guide and no follow-up",
+      "No clear exchange",
+      "No follow-up after ordering",
+      "A generic ad, with no follow-up after ordering",
+    ],
     nameAr: "Kinédoux Posta",
     category: "Light posture and neck comfort",
     cardHeading: "Kinédoux Posta — posture",
@@ -612,6 +702,18 @@ const EN = {
     metaDescription: "Kinédoux Posta — a light posture reminder. Free delivery in Morocco and cash on delivery.",
   },
   "kenidoux-calma": {
+    painScene: "Work, kids and housework leave the shoulders and back tight. And traditional hijama means mess and the worry of marks.",
+    whoFor: ["Mothers after a long day", "People who like hijama without cuts", "Before sleep, to unwind"],
+    howTitle: "15 minutes before sleep",
+    finalTitle: "No cuts, no fire, no mess.",
+    compareTitle: "Why choose Calma, with no fire and no cuts?",
+    compareMarket: [
+      "Traditional hijama uses fire and cuts",
+      "No Darija guide and no follow-up",
+      "No clear exchange",
+      "A fixed cup with no release button",
+      "A generic ad, with no follow-up after ordering",
+    ],
     nameAr: "Kinédoux Calma",
     category: "Evening ritual",
     cardHeading: "Kinédoux Calma — warm cups, no marks",
@@ -679,8 +781,16 @@ const EN = {
     metaDescription: "Kinédoux Calma — warm cups for the evening, no marks and no fire. Free delivery and cash on delivery.",
   },
   "kenidoux-palma": {
+    painScene: "Head bent over the phone, shoulders heavy after a day of sitting. You just want hands to knead your neck.",
+    whoFor: ["People who work at a screen", "Parents", "Anyone who unwinds sitting or lying down"],
+    howTitle: "Put it on, tighten the strap, and relax sitting or lying down",
+    finalTitle: "Sitting or lying down. The strap holds it in place.",
     nameAr: "Kinédoux Palma",
     category: "Neck comfort",
+    photos: {
+      heatTitle: "Warmth on the side that touches the shoulder",
+      heatBody: "The inner side warms gently, and you can see the warmth.",
+    },
     cardHeading: "Kinédoux Palma — neck and shoulders",
     cardSubheading:
       "It straps onto the neck. The hands knead the shoulders, with warmth on the inner side, while you sit or lie down.",

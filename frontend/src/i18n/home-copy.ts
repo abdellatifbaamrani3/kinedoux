@@ -388,21 +388,24 @@ const FAKE_EN = [
 ];
 
 const ABOUT_FR = {
-  heroTitle: "Kinédoux — le confort du dos ne devrait pas être un luxe",
-  heroSubtitle: "Une marque marocaine pour le dos et la posture : des solutions simples, un guide clair, et un prix pensé pour la famille. De Casablanca jusqu’à votre porte.",
+  heroTitle: "Kinédoux — le confort au quotidien ne devrait pas être un luxe",
+  heroSubtitle: "Une marque marocaine du confort au quotidien : dos, posture, nuque, talons et sommeil. Des solutions simples, un prix clair pour la famille, de Casablanca jusqu’à votre porte.",
   sections: [
     {
       title: "Pourquoi Kinédoux existe",
       body: "Beaucoup de Marocains — chauffeurs, employés, mères et parents âgés — sentent le poids du dos et des épaules chaque jour. Au marché, ils trouvent soit une ceinture bon marché qui se dégonfle, soit des appareils à plusieurs milliers de dirhams. Kinédoux est au milieu : une qualité soignée, un usage simple, un prix clair et la livraison offerte.",
-      bullets: ["Un centre à Casablanca", "Un guide en darija et en français avec chaque commande", "Un prix pensé pour la famille, sans promesses médicales"],
+      bullets: ["Un centre à Casablanca", "Un guide en darija et en français avec les produits pour le dos", "Un prix pensé pour la famille, sans promesses médicales"],
     },
     {
-      title: "Trois piliers, trois produits",
-      body: "Chaque produit fait une chose bien et complète les autres : soutien du bas du dos dans la journée, posture légère devant l’écran, détente chaude avant de dormir.",
+      title: "Six produits, un pour chaque besoin",
+      body: "Chaque produit fait une chose bien et complète les autres : du dos et de la posture le jour, jusqu’à la nuque, aux talons et au sommeil le soir.",
       bullets: [
-        "Soutien léger (Lumba) : air pour le bas du dos, assis ou au volant.",
-        "Posture (Posta) : rappel par vibration, plus un coussin de nuque le soir.",
-        "Détente chaude (Calma) : ventouses sans marque pour les épaules le soir.",
+        "Lumba : soutien à air pour le bas du dos, assis ou au volant.",
+        "Posta : rappel de posture par vibration, plus un coussin de nuque le soir.",
+        "Calma : ventouses chaudes sans marque pour les épaules le soir.",
+        "Palma : massage chaud de la nuque et des épaules, assis ou allongé.",
+        "Talona : talonnettes en silicone pour le confort debout et en marchant.",
+        "Dorma : coussin entre les genoux pour dormir sur le côté.",
       ],
     },
     {
@@ -414,21 +417,24 @@ const ABOUT_FR = {
 };
 
 const ABOUT_EN = {
-  heroTitle: "Kinédoux — back comfort should not be a luxury",
-  heroSubtitle: "A Moroccan brand for the back and posture: simple tools, a clear guide, and a family price. From Casablanca to your door.",
+  heroTitle: "Kinédoux — everyday comfort should not be a luxury",
+  heroSubtitle: "A Moroccan brand for everyday comfort: back, posture, neck, heels and sleep. Simple tools, a clear family price, from Casablanca to your door.",
   sections: [
     {
       title: "Why Kinédoux exists",
       body: "Many people in Morocco — drivers, employees, mothers, and older parents — feel the weight of the back and shoulders every day. The market offers either a cheap belt that goes flat, or devices that cost thousands of dirhams. Kinédoux sits in the middle: careful quality, simple use, a clear price, and free delivery.",
-      bullets: ["A hub in Casablanca", "A Darija and French guide with every order", "A family price, with no medical promises"],
+      bullets: ["A hub in Casablanca", "A Darija and French guide with the back products", "A family price, with no medical promises"],
     },
     {
-      title: "Three pillars, three products",
-      body: "Each product does one job well and completes the others: lower-back support through the day, light posture at a screen, and warm ease before sleep.",
+      title: "Six products, one for each need",
+      body: "Each product does one job well and completes the others: back and posture through the day, then neck, heels and sleep in the evening.",
       bullets: [
-        "Light support (Lumba): air for the lower back, sitting or driving.",
-        "Posture (Posta): a vibration reminder, plus a neck cushion in the evening.",
-        "Warm ease (Calma): mark-free cups for the shoulders at night.",
+        "Lumba: air support for the lower back, sitting or driving.",
+        "Posta: a vibration posture reminder, plus a neck cushion in the evening.",
+        "Calma: warm, mark-free cups for the shoulders at night.",
+        "Palma: a warm neck-and-shoulder massager, sitting or lying down.",
+        "Talona: silicone heel cups for comfort when standing and walking.",
+        "Dorma: a pillow between the knees for side sleeping.",
       ],
     },
     {
