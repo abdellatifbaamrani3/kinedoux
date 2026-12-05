@@ -20,7 +20,7 @@ export function ProductCrossSell({
   products: Product[];
   heading: string;
   sub: string;
-  bundle: { title: string; subtitle: string; price: number; save: number };
+  bundle?: { title: string; subtitle: string; price: number; save: number };
 }) {
   const locale = useLocale();
   const ui = uiCopy(locale);
@@ -45,6 +45,7 @@ export function ProductCrossSell({
             </span>
           </Link>
         ))}
+        {bundle ? (
         <article className="flex flex-col rounded-2xl border border-brand/10 bg-white p-4">
           <p className="text-kd-small font-medium text-brand">{ui.tileBundle}</p>
           <h3 className="mt-1 text-kd-h3 font-bold text-brand-dark">{bundle.title}</h3>
@@ -59,6 +60,7 @@ export function ProductCrossSell({
             {ui.orderCta(money(bundle.price, locale))}
           </button>
         </article>
+        ) : null}
       </div>
     </section>
   );

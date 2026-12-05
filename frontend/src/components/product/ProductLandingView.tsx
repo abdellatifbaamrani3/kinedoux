@@ -19,6 +19,14 @@ import { MidOrderCta } from "./MidOrderCta";
 import { WhatsAppAskLink } from "./WhatsAppAskLink";
 
 const WHO_ICONS = [Armchair, Monitor, Users] as const;
+
+/** Cheap test products: no back-kit bundle, and only the other test product below the page. */
+const TEST_PRODUCTS = ["kenidoux-talona", "kenidoux-dorma"];
+const TEST_CROSS_SELL = {
+  ar: { title: "راحة أخرى من كينيدو", sub: "نفس التوصيل المجاني ونفس الخلاص عند الباب." },
+  fr: { title: "Un autre confort Kinédoux", sub: "Même livraison offerte, même paiement à la porte." },
+  en: { title: "More comfort from Kinédoux", sub: "Same free delivery, same payment at the door." },
+} as const;
 const WHO_ICON_BY_NAME: Record<WhoIcon, typeof Armchair> = { seat: Armchair, screen: Monitor, people: Users };
 
 export async function ProductLandingView({ product: source }: { product: Product }) {
@@ -26,7 +34,11 @@ export async function ProductLandingView({ product: source }: { product: Product
   const ui = uiCopy(locale);
   const HOME = homeCopy(locale);
   const product = localizeProduct(source, locale);
-  const related = localizeProducts(locale).filter((item) => item.slug !== product.slug);
+  const isTest = TEST_PRODUCTS.includes(product.slug);
+  const related = localizeProducts(locale).filter(
+    (item) => item.slug !== product.slug && (!isTest || TEST_PRODUCTS.includes(item.slug)),
+  );
+  const crossSellCopy = isTest ? TEST_CROSS_SELL[locale] : HOME.causes;
   const emotional = product.sections.find((section) => section.kind === "emotional");
   const science = product.sections.find((section) => section.kind === "science");
   const materials = product.sections.find((section) => section.kind === "materials");
@@ -34,12 +46,12 @@ export async function ProductLandingView({ product: source }: { product: Product
   const bundleOffer = kit.offers.find((item) => item.id === fullKitOffer().offer.id) ?? fullKitOffer().offer;
   const photos = product.photos;
   const noGuide = product.hasGuide === false;
-  const faqs = faqCopy(locale)
+  const faqs = [...(product.faqExtra ?? []), ...faqCopy(locale)
     .filter((item) => {
       if (product.slug === "kenidoux-lumba") return true;
       return !/لومبا|Lumba/i.test(`${item.q} ${item.a}`);
     })
-    .map(({ q, a, aNoGuide }: { q: string; a: string; aNoGuide?: string }) => ({ q, a: (noGuide && aNoGuide) || a }));
+    .map(({ q, a, aNoGuide }: { q: string; a: string; aNoGuide?: string }) => ({ q, a: (noGuide && aNoGuide) || a }))];
   const confirmSteps = ui.confirmSteps.map(({ title, body, bodyNoGuide }: { title: string; body: string; bodyNoGuide?: string }) => ({
     title,
     body: (noGuide && bodyNoGuide) || body,
@@ -245,24 +257,28 @@ export async function ProductLandingView({ product: source }: { product: Product
 
           <ProductCrossSell
             products={related}
-            heading={HOME.causes.title}
-            sub={HOME.causes.sub}
-            bundle={{
-              title: HOME.bundle.title,
-              subtitle: HOME.bundle.subtitle,
-              price: bundleOffer.price,
-              save: bundleOffer.compareAt - bundleOffer.price,
-            }}
+            heading={crossSellCopy.title}
+            sub={crossSellCopy.sub}
+            bundle={
+              isTest
+                ? undefined
+                : {
+                    title: HOME.bundle.title,
+                    subtitle: HOME.bundle.subtitle,
+                    price: bundleOffer.price,
+                    save: bundleOffer.compareAt - bundleOffer.price,
+                  }
+            }
           />
         </ProductOfferShell>
 
-        <HonestyBox />
+        <HonestyBox extra={product.honestyExtra} />
       </div>
     </>
   );
 }
 
-export async function HonestyBox() {
+export async function HonestyBox({ extra }: { extra?: string } = {}) {
   const locale = await getLocale();
   const ui = uiCopy(locale);
   return (
@@ -273,6 +289,7 @@ export async function HonestyBox() {
           <h2 className="text-kd-h2 font-bold text-brand-dark">{ui.honestyTitle}</h2>
         </div>
         <p className="kd-copy mt-3 text-kd-secondary text-muted">{ui.honestyBody}</p>
+        {extra ? <p className="kd-copy mt-3 text-kd-secondary font-bold text-brand-dark">{extra}</p> : null}
       </div>
     </section>
   );

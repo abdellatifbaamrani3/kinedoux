@@ -293,7 +293,7 @@ const FR = {
     outcome: "Un talon plus à l’aise debout et en marchant toute la journée",
     chips: ["Silicone souple", "Dans toute chaussure", "Invisible"],
     painScene: "Toute la journée debout au travail. Le soir, le talon est lourd à chaque pas, et il reste encore le trajet du retour.",
-    whoFor: ["Ceux qui travaillent debout toute la journée", "Ceux qui marchent beaucoup", "Les parents"],
+    whoFor: ["Ceux qui travaillent debout toute la journée", "Ceux qui marchent beaucoup", "En cadeau pour vos parents"],
     howTitle: "Glissez-la dans la chaussure, et portez-la normalement",
     finalTitle: "Un pas plus doux pour le talon, dans vos propres chaussures.",
     compareTitle: "Pourquoi choisir Kinédoux Talona ?",
@@ -311,7 +311,32 @@ const FR = {
       "Livraison offerte jusqu’à la porte",
     ],
     kitTitle: "Qu’est-ce qui arrive dans votre colis ?",
-    kitContents: ["Deux talonnettes Kinédoux Talona (une paire)", "Livraison offerte jusqu’à la porte"],
+    kitContents: ["Deux talonnettes (gauche et droite) par paire commandée", "Livraison offerte jusqu’à la porte"],
+    comparisonOriginal: [
+      "Dans les chaussures que vous avez déjà",
+      "Gel souple sous le talon, et un rebord qui tient le talon par l’arrière",
+      "On vous appelle pour confirmer, vous payez à la porte, échange gratuit sous 14 jours",
+    ],
+    compareMarket: [
+      "Des chaussures neuves, chères, à la place de celles auxquelles vous êtes habitué",
+      "Une semelle fine, sans rebord pour le talon",
+      "Un achat sans appel de confirmation et sans échange",
+    ],
+    faqExtra: [
+      {
+        q: "Est-ce que ça va avec ma pointure ?",
+        a: "Donnez-nous votre pointure pendant l’appel de confirmation, et on vérifie avec vous avant l’envoi. Si ça ne convient pas, l’échange est gratuit sous 14 jours.",
+      },
+      {
+        q: "Ça rentre dans des baskets et des chaussures de travail ?",
+        a: "Oui, dans les baskets, les chaussures de travail et les chaussures fermées. Si la chaussure est très serrée, essayez une chaussure un peu plus large.",
+      },
+      {
+        q: "Comment les laver ?",
+        a: "À l’eau et au savon, puis laissez sécher à l’ombre avant de les remettre dans la chaussure.",
+      },
+    ],
+    honestyExtra: "Si vous êtes diabétique, avez une plaie au pied ou un problème de circulation dans les jambes, demandez l’avis d’un médecin avant d’utiliser les talonnettes.",
     heroHook: {
       title: "Toute la journée debout ? Votre talon mérite un peu de douceur.",
       body: "Kinédoux Talona : deux talonnettes en silicone souple à placer dans la chaussure, pour que chaque pas soit plus doux pour le talon.",
@@ -364,7 +389,7 @@ const FR = {
     outcome: "Dormir sur le côté, les genoux à l’aise",
     chips: ["Mousse mémoire", "Sangle", "Entre les genoux"],
     painScene: "Vous dormez sur le côté, les genoux se touchent et la jambe du dessus tombe vers l’avant. Vous vous retournez toute la nuit sans trouver la bonne position.",
-    whoFor: ["Ceux qui dorment sur le côté", "Ceux qui se retournent souvent la nuit", "Les parents"],
+    whoFor: ["Ceux qui dorment sur le côté", "Ceux qui se retournent souvent la nuit", "En cadeau pour vos parents"],
     howTitle: "Placez-le entre les genoux, fermez la sangle, et dormez",
     finalTitle: "Les genoux à leur place, une nuit plus calme.",
     compareTitle: "Pourquoi choisir Kinédoux Dorma ?",
@@ -382,7 +407,31 @@ const FR = {
       "Livraison offerte jusqu’à la porte",
     ],
     kitTitle: "Qu’est-ce qui arrive dans votre colis ?",
-    kitContents: ["Coussin Kinédoux Dorma", "La sangle", "Livraison offerte jusqu’à la porte"],
+    kitContents: ["Coussin Kinédoux Dorma avec sa sangle, pour chaque coussin commandé", "Livraison offerte jusqu’à la porte"],
+    comparisonOriginal: [
+      "Une forme faite pour aller entre les genoux, et une sangle qui la garde en place",
+      "Mousse à mémoire de forme qui reprend sa forme",
+      "On vous appelle pour confirmer, vous payez à la porte, échange gratuit sous 14 jours",
+    ],
+    compareMarket: [
+      "Un oreiller normal entre les genoux glisse et tombe quand vous vous retournez",
+      "Un oreiller de tête, trop grand entre les jambes",
+      "Un achat sans appel de confirmation et sans échange",
+    ],
+    faqExtra: [
+      {
+        q: "Est-ce qu’il tombe quand je me retourne la nuit ?",
+        a: "La sangle se ferme autour de la jambe et garde le coussin en place quand vous vous retournez.",
+      },
+      {
+        q: "Et si je dors sur le dos ?",
+        a: "Dorma est fait pour dormir sur le côté. Sur le dos, certains le mettent sous les genoux s’ils s’y sentent bien.",
+      },
+      {
+        q: "Je peux voir la taille avant de payer ?",
+        a: "Oui. Vous payez en espèces quand le colis est entre vos mains, et si ça ne vous convient pas, l’échange est gratuit sous 14 jours.",
+      },
+    ],
     heroHook: {
       title: "Vous dormez sur le côté ? Vos genoux ont besoin de place.",
       body: "Kinédoux Dorma : un coussin en mousse à mémoire de forme entre les genoux, avec une sangle pour qu’il reste en place même quand vous vous retournez.",
@@ -710,7 +759,7 @@ const EN = {
     outcome: "A more comfortable heel when you stand and walk all day",
     chips: ["Soft silicone", "Fits any shoe", "Hidden"],
     painScene: "A whole day standing at work. By evening the heel feels heavy with every step, and there's still the walk home.",
-    whoFor: ["People who stand all day at work", "People who walk a lot", "Parents"],
+    whoFor: ["People who stand all day at work", "People who walk a lot", "A gift for your parents"],
     howTitle: "Slip it into the shoe, and wear it as usual",
     finalTitle: "A softer step for the heel, in your own shoes.",
     compareTitle: "Why choose Kinédoux Talona?",
@@ -728,7 +777,32 @@ const EN = {
       "Free delivery to your door",
     ],
     kitTitle: "What arrives in your box?",
-    kitContents: ["Two Kinédoux Talona heel cups (one pair)", "Free delivery to your door"],
+    kitContents: ["Two heel cups (left and right) per pair you order", "Free delivery to your door"],
+    comparisonOriginal: [
+      "Goes in the shoes you already own",
+      "Soft gel under the heel, and a rim that holds the heel from behind",
+      "We call to confirm, you pay at the door, free exchange within 14 days",
+    ],
+    compareMarket: [
+      "New, expensive shoes instead of the ones you're used to",
+      "A thin insole with no rim for the heel",
+      "Buying with no confirmation call and no exchange",
+    ],
+    faqExtra: [
+      {
+        q: "Will it fit my shoe size?",
+        a: "Tell us your shoe size on the confirmation call, and we check with you before we ship. If it doesn't fit, the exchange is free within 14 days.",
+      },
+      {
+        q: "Does it fit in sneakers and work shoes?",
+        a: "Yes, in sneakers, work shoes and closed shoes. If the shoe is very tight, try a slightly wider pair.",
+      },
+      {
+        q: "How do I wash them?",
+        a: "With water and soap, then let them dry in the shade before putting them back in the shoe.",
+      },
+    ],
+    honestyExtra: "If you have diabetes, a wound on the foot, or a circulation problem in the legs, ask a doctor before using the heel cups.",
     heroHook: {
       title: "Standing all day? Your heel deserves a little softness.",
       body: "Kinédoux Talona: two soft silicone heel cups that go inside your shoes, so every step is softer on the heel.",
@@ -781,7 +855,7 @@ const EN = {
     outcome: "Sleep on your side with your knees at ease",
     chips: ["Memory foam", "Strap", "Between the knees"],
     painScene: "You sleep on your side, your knees press together and the top leg falls forward. You turn all night and never find the right position.",
-    whoFor: ["Side sleepers", "People who turn a lot at night", "Parents"],
+    whoFor: ["Side sleepers", "People who turn a lot at night", "A gift for your parents"],
     howTitle: "Put it between your knees, close the strap, and sleep",
     finalTitle: "Knees in place, a calmer night.",
     compareTitle: "Why choose Kinédoux Dorma?",
@@ -799,7 +873,31 @@ const EN = {
       "Free delivery to your door",
     ],
     kitTitle: "What arrives in your box?",
-    kitContents: ["Kinédoux Dorma pillow", "The strap", "Free delivery to your door"],
+    kitContents: ["Kinédoux Dorma pillow with its strap, for each pillow you order", "Free delivery to your door"],
+    comparisonOriginal: [
+      "A shape made to sit between the knees, and a strap that keeps it in place",
+      "Memory foam that returns to its shape",
+      "We call to confirm, you pay at the door, free exchange within 14 days",
+    ],
+    compareMarket: [
+      "A normal pillow between the knees slips and falls when you turn over",
+      "A head pillow, too big between the legs",
+      "Buying with no confirmation call and no exchange",
+    ],
+    faqExtra: [
+      {
+        q: "Does it fall off when I turn over at night?",
+        a: "The strap closes around your leg and keeps the pillow in place when you turn over.",
+      },
+      {
+        q: "What if I sleep on my back?",
+        a: "Dorma is made for side sleeping. On your back, some people put it under their knees if that feels good.",
+      },
+      {
+        q: "Can I see the size before I pay?",
+        a: "Yes. You pay cash when the parcel is in your hands, and if it doesn't suit you, the exchange is free within 14 days.",
+      },
+    ],
     heroHook: {
       title: "Sleep on your side? Your knees need some room.",
       body: "Kinédoux Dorma: a memory foam pillow between the knees, with a strap so it stays in place even when you turn over.",
