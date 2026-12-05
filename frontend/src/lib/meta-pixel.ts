@@ -15,7 +15,7 @@ export function isLiveSite(): boolean {
   return typeof window !== "undefined" && LIVE_HOSTS.includes(window.location.hostname);
 }
 
-/** Head snippet. PageView is queued before fbevents.js arrives, so Meta can count the landing. */
+/** Head snippet. PageView is queued at once; fbevents.js itself is fetched after page load or first interaction. */
 export function metaPixelBootScript(id: string): string {
   if (!/^\d{8,20}$/.test(id)) return "";
   return `(function(pixelId){
@@ -32,10 +32,24 @@ export function metaPixelBootScript(id: string): string {
     fbq.loaded = true;
     fbq.version = "2.0";
     fbq.queue = [];
-    var script = document.createElement("script");
-    script.async = true;
-    script.src = "https://connect.facebook.net/en_US/fbevents.js";
-    document.head.appendChild(script);
+    // fbevents.js (~270 KB with its config) is fetched after the page has loaded, or at the visitor's first
+    // touch, scroll or key, whichever comes first, so it doesn't compete with the banner on slow phones.
+    // Events wait in fbq.queue meanwhile; the server relay sends the same PageView right away.
+    var started = false;
+    var kick = ["pointerdown", "touchstart", "scroll", "keydown"];
+    function loadFb(){
+      if (started) return;
+      started = true;
+      for (var i = 0; i < kick.length; i++) removeEventListener(kick[i], loadFb, true);
+      var script = document.createElement("script");
+      script.async = true;
+      script.src = "https://connect.facebook.net/en_US/fbevents.js";
+      document.head.appendChild(script);
+    }
+    for (var k = 0; k < kick.length; k++) addEventListener(kick[k], loadFb, { capture: true, passive: true, once: true });
+    function afterLoad(){ setTimeout(loadFb, 1500); }
+    if (document.readyState === "complete") afterLoad();
+    else addEventListener("load", afterLoad, { once: true });
     var uuid = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now().toString(16) + Math.random().toString(16).slice(2));
     var eventId = "evt_pv_" + uuid;
     window.__kdPv = { path: location.pathname, eventId: eventId };

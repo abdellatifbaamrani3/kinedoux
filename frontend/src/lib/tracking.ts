@@ -406,7 +406,7 @@ export function loadPixels(): void {
   }
 }
 
-/** Connect the queue to fbq as soon as this module runs. The head snippet already started the download. */
+/** Connect the queue to fbq as soon as this module runs. The head snippet schedules the fbevents.js download. */
 export function schedulePixelLoad(): () => void {
   const w = win();
   if (!w) return () => undefined;
