@@ -23,10 +23,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const ui = uiCopy(raw);
   const title =
     raw === "fr"
-      ? "Kinédoux™ — confort du dos et posture au Maroc"
+      ? "Kinédoux™ — le confort au quotidien, de la nuque au talon"
       : raw === "en"
-        ? "Kinédoux™ — back comfort and posture in Morocco"
-        : "كينيدو | Kinédoux™ — راحة الظهر والوقفة بالمغرب";
+        ? "Kinédoux™ — everyday comfort, from neck to heel"
+        : "كينيدو | Kinédoux™ — الراحة اليومية من الرقبة حتى الكعب";
   return {
     title,
     description: ui.tagline,

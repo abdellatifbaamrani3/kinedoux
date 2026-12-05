@@ -14,12 +14,15 @@ export function ProductGrid({
   title,
   subtitle,
   showIntro = true,
+  rail = false,
 }: {
   products: Product[];
   kicker?: string;
   title?: string;
   subtitle?: string;
   showIntro?: boolean;
+  /** Swipe row on phones, three columns on large screens. */
+  rail?: boolean;
 }) {
   const ui = uiCopy(useLocale());
   const [filter, setFilter] = useState<CategoryFilterId>("all");
@@ -38,11 +41,21 @@ export function ProductGrid({
         </>
       ) : null}
       <CategoryPills active={filter} onChange={setFilter} />
-      <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
-        {items.map((p) => (
-          <ProductCard key={p.slug} product={p} />
-        ))}
-      </div>
+      {rail ? (
+        <div className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
+          {items.map((p) => (
+            <div key={p.slug} className="w-[82%] shrink-0 snap-center sm:w-auto">
+              <ProductCard product={p} />
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+          {items.map((p) => (
+            <ProductCard key={p.slug} product={p} />
+          ))}
+        </div>
+      )}
     </section>
   );
 }

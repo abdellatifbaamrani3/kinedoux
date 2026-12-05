@@ -13,6 +13,8 @@ const LUMBA = "kenidoux-lumba";
 const POSTA = "kenidoux-posta";
 const CALMA = "kenidoux-calma";
 const PALMA = "kenidoux-palma";
+const TALONA = "kenidoux-talona";
+const DORMA = "kenidoux-dorma";
 
 const WEIGHTS: Record<string, Partial<Record<string, number>>> = {
   back: { [LUMBA]: 2 },
@@ -23,10 +25,14 @@ const WEIGHTS: Record<string, Partial<Record<string, number>>> = {
   screen: { [POSTA]: 2 },
   evening: { [CALMA]: 2 },
   grip: { [PALMA]: 3 },
+  heel: { [TALONA]: 3 },
+  standing: { [TALONA]: 2 },
+  sleep: { [DORMA]: 3 },
+  night: { [DORMA]: 2 },
 };
 
 function recommend(a1: string, a2: string): string {
-  const scores: Record<string, number> = { [LUMBA]: 0, [POSTA]: 0, [CALMA]: 0, [PALMA]: 0 };
+  const scores: Record<string, number> = { [LUMBA]: 0, [POSTA]: 0, [CALMA]: 0, [PALMA]: 0, [TALONA]: 0, [DORMA]: 0 };
   for (const answer of [a1, a2]) {
     for (const [slug, points] of Object.entries(WEIGHTS[answer] ?? {})) {
       scores[slug] += points ?? 0;

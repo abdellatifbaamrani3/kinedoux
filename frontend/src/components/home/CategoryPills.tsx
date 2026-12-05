@@ -18,14 +18,16 @@ export function CategoryPills({
   const ui = uiCopy(locale);
   const names =
     locale === "ar"
-      ? { lumba: "لومبا", posta: "بوسطا", calma: "كالما", palma: "بالما" }
-      : { lumba: "Lumba", posta: "Posta", calma: "Calma", palma: "Palma" };
+      ? { lumba: "لومبا", posta: "بوسطا", calma: "كالما", palma: "بالما", talona: "طالونا", dorma: "دورما" }
+      : { lumba: "Lumba", posta: "Posta", calma: "Calma", palma: "Palma", talona: "Talona", dorma: "Dorma" };
   const tabs: { id: CategoryFilterId; label: string }[] = [
     { id: "all", label: ui.catAll },
     { id: "kenidoux-lumba", label: names.lumba },
     { id: "kenidoux-posta", label: names.posta },
     { id: "kenidoux-calma", label: names.calma },
     { id: "kenidoux-palma", label: names.palma },
+    { id: "kenidoux-talona", label: names.talona },
+    { id: "kenidoux-dorma", label: names.dorma },
   ];
 
   return (

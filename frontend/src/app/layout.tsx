@@ -24,8 +24,8 @@ const DIR_SCRIPT = `(function(){var p=location.pathname;var fr=p==="/fr"||p.inde
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "كينيدو | Kinédoux™ — راحة الظهر والوقفة بالمغرب", template: "%s | Kinédoux™" },
-  description: "الماركة المتخصصة فراحة الظهر والوقفة فالمغرب.",
+  title: { default: "كينيدو | Kinédoux™ — الراحة اليومية من الرقبة حتى الكعب", template: "%s | Kinédoux™" },
+  description: "ماركة مغربية للراحة اليومية: الظهر، الوقفة، الرقبة، الكعب والنعاس.",
   openGraph: {
     type: "website",
     siteName: "Kinédoux™",

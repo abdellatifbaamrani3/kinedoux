@@ -33,7 +33,7 @@ export function BrandLogo({ compact = false, light = false }: { compact?: boolea
           <span
             className={`mt-1 hidden font-sans text-[10px] font-semibold tracking-[0.18em] uppercase lg:block ${light ? "text-leaf" : "text-brand"}`}
           >
-            Confort Dorsal & Posture
+            Confort au Quotidien
           </span>
         ) : null}
       </div>
