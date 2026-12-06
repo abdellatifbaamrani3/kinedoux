@@ -308,6 +308,7 @@ const lumba: Product = {
     "kenidoux-palma": "أضف حزام أسفل الظهر مع نفس الكولية",
   },
   gallery: [
+    { src: "/images/lumba/hero.webp", label: "الحزام", alt: "حزام كينيدو لومبا الهوائي والمضخة ديالو", fit: "cover" },
     {
       src: "/images/lumba/man-shop-square.webp",
       label: "الصورة الرئيسية",
@@ -348,7 +349,7 @@ const lumba: Product = {
       fit: "blur",
     },
   ],
-  image: IMAGES.products["kenidoux-lumba"].main,
+  image: "/images/lumba/hero.webp",
   metaDescription:
     "كينيدو لومبا — الحزام الهوائي لراحة أسفل الظهر. توصيل مجاني، تأكيد من الدار البيضاء، والخلاص نقداً عند الباب.",
 };
@@ -497,8 +498,11 @@ const posta: Product = {
     "kenidoux-calma": "أضف باقة الوقفة ووسادة الرقبة لنفس الكولية",
     "kenidoux-palma": "أضف باقة الوقفة ووسادة الرقبة لنفس الكولية",
   },
-  gallery: gallery("kenidoux-posta"),
-  image: IMAGES.products["kenidoux-posta"].main,
+  gallery: [
+    { src: "/images/posta/hero.webp", label: "الصورة الرئيسية", fit: "cover" },
+    ...gallery("kenidoux-posta").slice(1),
+  ],
+  image: "/images/posta/hero.webp",
   metaDescription:
     "كينيدو بوسطا — منبّه وقفة لطيف + وسادة الرقبة. توصيل مجاني لجميع مدن المغرب والخلاص عند الاستلام.",
 };
@@ -656,8 +660,11 @@ const calma: Product = {
     "kenidoux-posta": "أضف كالما لتدليك الرقبة والكتفين بعد نهار الشاشة",
     "kenidoux-palma": "أضف كاسات المساء لراحة الكتاف، فنفس الكولية",
   },
-  gallery: gallery("kenidoux-calma"),
-  image: IMAGES.products["kenidoux-calma"].main,
+  gallery: [
+    { src: "/images/calma/hero.webp", label: "الصورة الرئيسية", fit: "cover" },
+    ...gallery("kenidoux-calma").slice(1),
+  ],
+  image: "/images/calma/hero.webp",
   metaDescription:
     "كينيدو كالما — كاسات حرارية ذكية للاسترخاء المسائي، بلا جرح وبلا نار. توصيل مجاني والخلاص عند الاستلام.",
 };
@@ -790,6 +797,7 @@ const palma: Product = {
     "kenidoux-calma": "أضف تدليك الرقبة والكتاف مع نفس الكولية",
   },
   gallery: [
+    { src: "/images/palma/hero.webp", label: "الجهاز", alt: "جهاز كينيدو بالما الأخضر بالحزام ديالو", fit: "cover" },
     {
       src: "/images/palma/neck-hero.webp",
       label: "على الرقبة",
@@ -823,7 +831,7 @@ const palma: Product = {
       fit: "blur",
     },
   ],
-  image: IMAGES.products["kenidoux-palma"].main,
+  image: "/images/palma/hero.webp",
   metaDescription:
     "كينيدو بالما — تدليك الرقبة والكتاف بحزام ويدين ودفء. توصيل مجاني، والخلاص نقداً عند الباب.",
 };

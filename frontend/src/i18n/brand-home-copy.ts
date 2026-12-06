@@ -15,12 +15,12 @@ export const NEED_ORDER: NeedKey[] = [
 
 /** Second photo per product for the needs grid, so it doesn't repeat the hero mosaic. */
 export const NEED_TILE_IMAGE: Record<NeedKey, string> = {
-  "kenidoux-lumba": "/images/lumba/drive-2.webp",
-  "kenidoux-posta": "/images/posta/laptop.webp",
-  "kenidoux-calma": "/images/calma/apply.webp",
-  "kenidoux-palma": "/images/palma/sofa.webp",
-  "kenidoux-talona": "/images/talona/standing.webp",
-  "kenidoux-dorma": "/images/dorma/sleep.webp",
+  "kenidoux-lumba": "/images/home/need-lumba.webp",
+  "kenidoux-posta": "/images/home/need-posta.webp",
+  "kenidoux-calma": "/images/home/need-calma.webp",
+  "kenidoux-palma": "/images/home/need-palma.webp",
+  "kenidoux-talona": "/images/home/need-talona.webp",
+  "kenidoux-dorma": "/images/home/need-dorma.webp",
 };
 
 type SlideCopy = { eyebrow: string; title: string; sub: string; alt: string; ctas: string[] };
@@ -70,7 +70,7 @@ const AR: Copy = {
       eyebrow: "جديد عند كينيدو",
       title: "راحة من الصباح حتى الليل.",
       sub: "كعبيات طالونا للنهار فالصباط، ومخدة دورما بين الركابي فالليل.",
-      alt: "كعبيات طالونا قرب بلغة، ومخدة دورما فوق فراش فبيت مغربي",
+      alt: "امرأة مغربية جالسة على السرير وفيدها مخدة دورما، وكعبيات طالونا قرب البلغة",
       ctas: ["طالونا — من {talona}", "دورما — من {dorma}"],
     },
     drive: {
@@ -149,7 +149,7 @@ const FR: Copy = {
       eyebrow: "Nouveau chez Kinédoux",
       title: "Le confort du matin jusqu’au soir.",
       sub: "Les talonnettes Talona pour la journée dans vos chaussures, et le coussin Dorma entre les genoux la nuit.",
-      alt: "Talonnettes Talona près de babouches et coussin Dorma sur un lit dans une chambre marocaine",
+      alt: "Une femme marocaine assise sur son lit avec le coussin Dorma, les talonnettes Talona près des pantoufles",
       ctas: ["Talona — dès {talona}", "Dorma — dès {dorma}"],
     },
     drive: {
@@ -228,7 +228,7 @@ const EN: Copy = {
       eyebrow: "New at Kinédoux",
       title: "Comfort from morning to night.",
       sub: "Talona heel cups for the day in your shoes, and the Dorma pillow between your knees at night.",
-      alt: "Talona heel cups beside babouche slippers and the Dorma pillow on a bed in a Moroccan bedroom",
+      alt: "A Moroccan woman sitting on her bed holding the Dorma pillow, Talona heel cups beside her slippers",
       ctas: ["Talona — from {talona}", "Dorma — from {dorma}"],
     },
     drive: {

@@ -57,8 +57,8 @@ export default async function HomePage({
   const slides: HeroSlide[] = [
     {
       id: "gift",
-      image: "/images/banners/gift.webp",
-      focus: "68% 40%",
+      image: "/images/banners/gift-v3.webp",
+      focus: "92% 35%",
       ...S.gift,
       ctas: [
         {
@@ -70,8 +70,8 @@ export default async function HomePage({
     },
     {
       id: "fresh",
-      image: "/images/banners/new.webp",
-      focus: "72% 55%",
+      image: "/images/banners/new-v2.webp",
+      focus: "70% 60%",
       ...S.fresh,
       ctas: [
         {
@@ -86,8 +86,8 @@ export default async function HomePage({
     },
     {
       id: "drive",
-      image: "/images/banners/drive.webp",
-      focus: "70% 50%",
+      image: "/images/banners/drive-v2.webp",
+      focus: "68% 55%",
       ...S.drive,
       ctas: [
         {

@@ -30,6 +30,7 @@ const FR = {
     stepsImageAlt: "Le guide illustré Kinédoux en darija — 3 étapes",
     kitImageAlt: "Dans la boîte : la ceinture, la pompe, la rallonge et le guide",
     gallery: [
+      { alt: "La ceinture gonflable Kinédoux Lumba et sa pompe" },
       { alt: "Un commerçant porte la ceinture Kinédoux Lumba et tient la pompe" },
       { alt: "Kinédoux Lumba avant et après le gonflage — les colonnes d’air se lèvent" },
       { alt: "Une femme porte la ceinture Kinédoux Lumba au salon" },
@@ -331,6 +332,7 @@ const FR = {
       "kenidoux-calma": "Ajoutez le massage nuque et épaules dans le même colis",
     },
     gallery: [
+      { label: "L’appareil", alt: "L’appareil vert Kinédoux Palma et sa sangle" },
       { label: "Sur la nuque", alt: "Kinédoux Palma fixé à la nuque et à l’épaule" },
       { label: "À la maison", alt: "Une femme assise avec Palma sur la nuque" },
       { label: "Au repos", alt: "Kinédoux Palma sur la nuque, allongée" },
@@ -551,6 +553,7 @@ const EN = {
     stepsImageAlt: "The illustrated Kinédoux guide in Darija — 3 steps",
     kitImageAlt: "In the box: the belt, the pump, the extension and the guide",
     gallery: [
+      { alt: "The Kinédoux Lumba air belt and its pump" },
       { alt: "A shopkeeper wearing the Kinédoux Lumba belt, holding the pump" },
       { alt: "Kinédoux Lumba before and after inflating — the air columns rise" },
       { alt: "A woman wearing the Kinédoux Lumba belt in the living room" },
@@ -852,6 +855,7 @@ const EN = {
       "kenidoux-calma": "Add the neck and shoulder massage in the same box",
     },
     gallery: [
+      { label: "The device", alt: "The green Kinédoux Palma device and its strap" },
       { label: "On the neck", alt: "Kinédoux Palma strapped on the neck and shoulder" },
       { label: "At home", alt: "A woman sitting with Palma on her neck" },
       { label: "At rest", alt: "Kinédoux Palma on the neck while lying down" },
