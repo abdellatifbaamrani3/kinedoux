@@ -96,7 +96,7 @@ export function HeroSlider({
                 alt={s.alt}
                 fill
                 sizes="100vw"
-                quality={70}
+                quality={85}
                 priority={i === 0}
                 loading={i === 0 ? undefined : "lazy"}
                 className="object-cover"

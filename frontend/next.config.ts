@@ -12,9 +12,9 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 2592000,
-    deviceSizes: [640, 750, 828, 1080, 1200],
+    deviceSizes: [640, 750, 828, 1080, 1200, 1600, 1920],
     imageSizes: [64, 96, 128, 256, 384],
-    qualities: [60, 70, 75],
+    qualities: [60, 70, 75, 85],
   },
   async rewrites() {
     const target = (process.env.API_PROXY_TARGET || "https://api.kinedoux.com").replace(/\/$/, "");
