@@ -213,6 +213,70 @@ PRODUCT_SEED: list[dict] = [
             },
         ],
     },
+    {
+        # Test product (Dec 2026): pink wireless heated waist belt. Comfort wording only.
+        "slug": "kenidoux-rosa",
+        "name_ar": "كينيدو روزا",
+        "name_en": "Kinédoux Rosa™",
+        "base_price_mad": 199,
+        "compare_price_mad": 199,
+        "cross_sell_price_mad": 199,
+        "stock_count": 0,
+        "offers_json": [
+            {
+                "id": "rosa-1",
+                "title_ar": "حزام واحد",
+                "subtitle_ar": "كينيدو روزا + التوصيل المجاني",
+                "quantity": 1,
+                "price_mad": 199,
+                "compare_at_mad": 199,
+                "badge_ar": "توصيل مجاني",
+                "is_default": True,
+            },
+            {
+                "id": "rosa-2",
+                "title_ar": "جوج — ليك ولختك",
+                "subtitle_ar": "واحد ليك وواحد لختك ولا ماماك. التاني بـ 149 د.م بدل 199، فنفس الكولية.",
+                "quantity": 2,
+                "price_mad": 348,
+                "compare_at_mad": 398,
+                "badge_ar": "هدية",
+                "is_default": False,
+            },
+        ],
+    },
+    {
+        # Test product (Dec 2026): knitted knee warmers with a velcro band, sold as a pair. Comfort wording only.
+        "slug": "kenidoux-genua",
+        "name_ar": "كينيدو جينوا",
+        "name_en": "Kinédoux Genua™",
+        "base_price_mad": 149,
+        "compare_price_mad": 149,
+        "cross_sell_price_mad": 149,
+        "stock_count": 0,
+        "offers_json": [
+            {
+                "id": "genua-1",
+                "title_ar": "زوج واحد",
+                "subtitle_ar": "زوج ركابيات جينوا + التوصيل المجاني",
+                "quantity": 1,
+                "price_mad": 149,
+                "compare_at_mad": 149,
+                "badge_ar": "توصيل مجاني",
+                "is_default": True,
+            },
+            {
+                "id": "genua-2",
+                "title_ar": "جوج أزواج — ليك وللواليدين",
+                "subtitle_ar": "زوج ليك وزوج للواليدين. التاني بـ 109 د.م بدل 149، فنفس الكولية.",
+                "quantity": 2,
+                "price_mad": 258,
+                "compare_at_mad": 298,
+                "badge_ar": "هدية للدار",
+                "is_default": False,
+            },
+        ],
+    },
 ]
 
 

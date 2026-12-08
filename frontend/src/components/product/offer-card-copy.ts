@@ -75,6 +75,24 @@ const ar: BlockCopy = {
         math: (second, was) => `المخدة التانية بـ ${second} بلاصة ${was}`,
       },
     },
+    "kenidoux-rosa": {
+      single: { name: "حزام واحد", detail: "ليك نتي · الجهاز + الحزام", button: "حزام واحد" },
+      pair: {
+        name: "جوج — ليك ولختك",
+        button: "جوج حزامات",
+        detail: (perUnit) => `${perUnit} درهم للحزام · فنفس الكولية`,
+        math: (second, was) => `الحزام التاني بـ ${second} بلاصة ${was}`,
+      },
+    },
+    "kenidoux-genua": {
+      single: { name: "زوج واحد", detail: "ليك نتا · جوج ركابيات", button: "زوج واحد" },
+      pair: {
+        name: "جوج أزواج — ليك وللواليدين",
+        button: "جوج أزواج",
+        detail: (perUnit) => `${perUnit} درهم للزوج · فنفس الكولية`,
+        math: (second, was) => `الزوج التاني بـ ${second} بلاصة ${was}`,
+      },
+    },
     "kenidoux-palma": {
       single: { name: "جهاز واحد", detail: "ليك نتا · الجهاز + الحزام", button: "جهاز واحد" },
       pair: {
@@ -144,6 +162,24 @@ const fr: BlockCopy = {
         math: (second, was) => `Le 2e coussin à ${second} au lieu de ${was}`,
       },
     },
+    "kenidoux-rosa": {
+      single: { name: "Une ceinture", detail: "Pour vous · boîtier + sangle", button: "une ceinture" },
+      pair: {
+        name: "Deux — pour vous et votre sœur",
+        button: "deux ceintures",
+        detail: (perUnit) => `${perUnit} DH la ceinture · même colis`,
+        math: (second, was) => `La 2e ceinture à ${second} au lieu de ${was}`,
+      },
+    },
+    "kenidoux-genua": {
+      single: { name: "Une paire", detail: "Pour vous · deux genouillères", button: "une paire" },
+      pair: {
+        name: "Deux paires — pour vous et vos parents",
+        button: "deux paires",
+        detail: (perUnit) => `${perUnit} DH la paire · même colis`,
+        math: (second, was) => `La 2e paire à ${second} au lieu de ${was}`,
+      },
+    },
     "kenidoux-palma": {
       single: { name: "Un appareil", detail: "Pour vous · appareil + sangle", button: "un appareil" },
       pair: {
@@ -211,6 +247,24 @@ const en: BlockCopy = {
         button: "two pillows",
         detail: (perUnit) => `${perUnit} DH each · same parcel`,
         math: (second, was) => `The 2nd pillow is ${second} instead of ${was}`,
+      },
+    },
+    "kenidoux-rosa": {
+      single: { name: "One belt", detail: "For you · device + strap", button: "one belt" },
+      pair: {
+        name: "Two — for you and your sister",
+        button: "two belts",
+        detail: (perUnit) => `${perUnit} DH each · same parcel`,
+        math: (second, was) => `The 2nd belt is ${second} instead of ${was}`,
+      },
+    },
+    "kenidoux-genua": {
+      single: { name: "One pair", detail: "For you · two knee warmers", button: "one pair" },
+      pair: {
+        name: "Two pairs — for you and your parents",
+        button: "two pairs",
+        detail: (perUnit) => `${perUnit} DH a pair · same parcel`,
+        math: (second, was) => `The 2nd pair is ${second} instead of ${was}`,
       },
     },
     "kenidoux-palma": {

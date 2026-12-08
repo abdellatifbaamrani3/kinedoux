@@ -101,6 +101,8 @@ def contents_from_items(items: list[dict]) -> list[dict]:
         "kenidoux-palma": "كينيدو بالما",
         "kenidoux-talona": "كينيدو طالونا",
         "kenidoux-dorma": "كينيدو دورما",
+        "kenidoux-rosa": "كينيدو روزا",
+        "kenidoux-genua": "كينيدو جينوا",
     }
     for item in items:
         qty = int(item.get("quantity", 1))

@@ -22,7 +22,7 @@ import { WhatsAppAskLink } from "./WhatsAppAskLink";
 const WHO_ICONS = [Armchair, Monitor, Users] as const;
 
 /** Cheap test products: no back-kit bundle, and only the other test product below the page. */
-const TEST_PRODUCTS = ["kenidoux-talona", "kenidoux-dorma"];
+const TEST_PRODUCTS = ["kenidoux-talona", "kenidoux-dorma", "kenidoux-rosa", "kenidoux-genua"];
 const TEST_CROSS_SELL = {
   ar: { title: "راحة أخرى من كينيدو", sub: "نفس التوصيل المجاني ونفس الخلاص عند الباب." },
   fr: { title: "Un autre confort Kinédoux", sub: "Même livraison offerte, même paiement à la porte." },

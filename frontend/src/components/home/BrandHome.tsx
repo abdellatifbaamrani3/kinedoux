@@ -41,14 +41,14 @@ export function BrandFacts({ locale, headingAs: Heading = "h1" }: { locale: Loca
   );
 }
 
-/** Six tiles, one per need, each going to its product page. */
+/** One tile per need, each going to its product page. */
 export function ShopByNeed({ locale, picks }: { locale: Locale; picks: Record<string, Pick> }) {
   const c = brandHomeCopy(locale);
   return (
     <section id="needs" className="kd-section scroll-mt-20 bg-white">
       <div className="kd-container">
         <SectionHeading eyebrow={c.needs.eyebrow} title={c.needs.title} sub={c.needs.sub} />
-        <ul className="mt-10 grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-3">
+        <ul className="mt-10 grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-4">
           {NEED_ORDER.map((slug) => {
             const pick = picks[slug];
             if (!pick) return null;
@@ -64,7 +64,7 @@ export function ShopByNeed({ locale, picks }: { locale: Locale; picks: Record<st
                       src={NEED_TILE_IMAGE[slug]}
                       alt={`${item.need} — ${pick.nameAr}`}
                       fill
-                      sizes="(max-width: 1024px) 46vw, 380px"
+                      sizes="(max-width: 1024px) 46vw, 300px"
                       quality={70}
                       className="object-cover transition duration-500 group-hover:scale-105"
                     />

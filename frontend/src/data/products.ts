@@ -6,7 +6,9 @@ export type ProductSlug =
   | "kenidoux-calma"
   | "kenidoux-palma"
   | "kenidoux-talona"
-  | "kenidoux-dorma";
+  | "kenidoux-dorma"
+  | "kenidoux-rosa"
+  | "kenidoux-genua";
 
 export type Offer = {
   id: string;
@@ -1127,7 +1129,300 @@ const dorma: Product = {
   metaDescription: "كينيدو دورما — مخدة ميموري فوم بين الركابي للي كينعسو على الجنب، مع حزام. توصيل مجاني، والخلاص نقداً عند الباب.",
 };
 
-export const PRODUCTS: Product[] = [lumba, posta, calma, palma, talona, dorma];
+/**
+ * Test product (Dec 2026): pink rechargeable heated waist belt with a small screen. Not stocked yet.
+ * The photos are AI images made from the supplier photo. Replace them with real photos once stock arrives.
+ * Comfort wording only: warmth, no period-pain, cramp or medical claims.
+ * TODO before ads: confirm with the supplier the heat levels, whether it also vibrates, battery time,
+ * and that a charging cable is in the box.
+ */
+const rosa: Product = {
+  slug: "kenidoux-rosa",
+  nameAr: "كينيدو روزا",
+  nameEn: "Kinédoux Rosa™",
+  latinSubtitle: "Kinédoux Rosa™ — Ceinture chauffante sans fil",
+  category: "دفء أسفل الكرش والظهر",
+  cardHeading: "كينيدو روزا — حزام دافي بلا خيط لأسفل الكرش",
+  cardSubheading: "حزام وردي كيتشارجا، كتسديه على أسفل الكرش ولا الظهر وكتختاري الحرارة من البوطونات. دفء خفيف فالدار، فالخدمة ولا فالفراش.",
+  outcome: "دفء خفيف على أسفل الكرش، فين ما كنتي",
+  chips: ["بلا خيط", "كيتشارجا", "شاشة صغيرة"],
+  testimonials: [],
+  painScene: "أيام الدورة، ولا نهار بارد. كتلقاي راسك ملفوفة فالمانطا، وبغيتي غير شوية ديال الدفء على الكرش باش تكمّلي نهارك.",
+  whoFor: ["البنات والعيالات فأيام الدورة", "اللي كيبرد ليهم الكرش والظهر فالشتا", "هدية لختك، مراتك ولا ماماك"],
+  whoIcons: ["people", "people", "people"],
+  hasGuide: false,
+  howTitle: "سديه، شعليه، واختاري الحرارة",
+  finalTitle: "شوية ديال الدفء، وكمّلي نهارك.",
+  compareTitle: "علاش تختاري كينيدو روزا؟",
+  compareMarket: [
+    "قرعة الما السخون كتبرد دغيا وخاصك تبقاي ممدودة",
+    "الكوسان الكهربائي مربوط بالخيط فالحيط",
+    "شراء بلا تأكيد بالتيليفون وبلا تبديل",
+  ],
+  photos: {
+    problem: "/images/rosa/problem.webp",
+    solution: "/images/rosa/detail.webp",
+    how: "/images/rosa/sofa.webp",
+    box: "/images/rosa/hero.webp",
+  },
+  scarcityBadge: "توصيل مجاني بعد التأكيد · الخلاص نقداً عند الباب",
+  scarcityShort: "توصيل فابور",
+  stock: 0,
+  viewers: 0,
+  price: 199,
+  compareAt: 199,
+  crossSellPrice: 199,
+  crossSellNote: "",
+  offers: [
+    {
+      id: "rosa-1",
+      title: "حزام واحد",
+      subtitle: "كينيدو روزا + التوصيل المجاني",
+      units: 1,
+      price: 199,
+      compareAt: 199,
+      badge: "توصيل مجاني",
+    },
+    {
+      id: "rosa-2",
+      title: "جوج — ليك ولختك",
+      subtitle: "واحد ليك وواحد لختك ولا ماماك. التاني بـ 149 د.م بدل 199، فنفس الكولية.",
+      units: 2,
+      price: 348,
+      compareAt: 398,
+      badge: "هدية",
+      isDefault: true,
+    },
+  ],
+  bonuses: [
+    "دفء خفيف كتحسي بيه على أسفل الكرش",
+    "بلا خيط: كيتشارجا وكتمشي بيه",
+    "شاشة كتبين ليك المستوى والشارج",
+    "توصيل مجاني حتى لباب الدار",
+  ],
+  kitTitle: "شنو كيجي فالكولية ديالك؟",
+  kitContents: ["حزام كينيدو روزا: الجهاز والحزام المطاطي، على كل حزام طلبتي", "توصيل مجاني حتى لباب الدار"],
+  heroHook: {
+    title: "أيام الدورة ولا نهار بارد؟ كرشك كيستاهل شوية ديال الدفء.",
+    body: "كينيدو روزا: حزام دافي بلا خيط، كتسديه على أسفل الكرش وكتختاري الحرارة من البوطونات، وكتكمّلي نهارك عادي.",
+  },
+  sections: [
+    {
+      kind: "emotional",
+      title: "بغيتي غير شوية ديال الدفء",
+      body: "قرعة الما السخون كتبرد، والمانطا ما كتخليكش تتحركي. روزا كتعطيك دفء خفيف على أسفل الكرش وأنت قاعدة، خدامة ولا ممدودة.",
+      bullets: ["دفء على أسفل الكرش", "كتحركي بيه بلا خيط", "كيتلبس فوق حوايج خفاف"],
+      image: "/images/rosa/problem.webp",
+    },
+    {
+      kind: "science",
+      title: "الحرارة فيدك",
+      body: "كتشعليه من البوطونة وكتختاري المستوى اللي مرتاحة معاه. الشاشة كتبين ليك المستوى والشارج، والحزام المطاطي كيتسد على قدّك.",
+      bullets: ["بوطونات فوق الجهاز", "شاشة كتبين المستوى", "حزام مطاطي كيتقاد على القد"],
+      image: "/images/rosa/detail.webp",
+    },
+    {
+      kind: "materials",
+      title: "الجهاز، الشاشة، والحزام",
+      body: "اللي كتشوفي: جهاز وردي ناعم بشاشة صغيرة، وحزام رمادي مطاطي.",
+      bullets: [],
+      cards: [
+        { title: "جهاز ناعم", latin: "Boîtier doux", body: "وردي وخفيف، كيتحط على الكرش ولا الظهر." },
+        { title: "شاشة صغيرة", latin: "Écran LED", body: "كتبين ليك المستوى والشارج." },
+        { title: "حزام مطاطي", latin: "Sangle élastique", body: "كيتسد على قدّك." },
+      ],
+      image: "/images/rosa/hero.webp",
+    },
+  ],
+  steps: [
+    { title: "شارجيه", body: "شارجي الحزام قبل أول استعمال، بحال التيليفون." },
+    { title: "سديه وشعليه", body: "سدي الحزام على أسفل الكرش ولا الظهر فوق حوايج خفاف، وشعليه من البوطونة." },
+    { title: "اختاري الحرارة", body: "بداي بالمستوى اللي تحت. إلا حسيتي بسخانة بزاف، نقصي ولا حيديه." },
+  ],
+  stepsImage: "/images/rosa/sofa.webp",
+  stepsImageAlt: "امرأة مغربية جالسة فالصالون وحزام كينيدو روزا على كرشها",
+  scienceImageAlt: "يد كتورك على البوطونة ديال حزام كينيدو روزا، والشاشة شاعلة",
+  solutionAlt: "يد كتورك على البوطونة ديال حزام كينيدو روزا، والشاشة شاعلة",
+  kitImageAlt: "حزام كينيدو روزا الوردي بالحزام الرمادي",
+  comparisonOriginal: [
+    "بلا خيط: كتمشي بيه فالدار وفالخدمة",
+    "كتختاري الحرارة من البوطونات وكتشوفيها فالشاشة",
+    "كنعيطو ليك نأكدو، كتخلصي عند الباب، والتبديل فابور فـ 14 يوم",
+  ],
+  faqExtra: [
+    {
+      q: "واش فيه خيط؟",
+      a: "لا. كيتشارجا، ومن بعد كتسديه وكتمشي بيه فالدار ولا فالخدمة.",
+    },
+    {
+      q: "واش نقدر نلبسو على الجلد؟",
+      a: "الأحسن تلبسيه فوق حوايج خفاف، ماشي على الجلد مباشرة، وبداي ديما بالمستوى اللي تحت.",
+    },
+    {
+      q: "واش كيناسب القد ديالي؟",
+      a: "الحزام مطاطي وكيتسد على القد. إلا ما ناسبكش، التبديل فابور فـ 14 يوم.",
+    },
+  ],
+  honestyExtra: "ما تنعسيش بيه وهو شاعل، ما تحطيهش على جلد مجروح، وإلا كنتي حاملة ولا عندك مشكل صحي، شاوري الطبيب قبل.",
+  crossSellPitches: {},
+  gallery: [
+    { src: "/images/rosa/hero.webp", label: "الحزام", alt: "حزام كينيدو روزا الوردي بالشاشة والحزام الرمادي", fit: "cover" },
+    { src: "/images/rosa/sofa.webp", label: "فالدار", alt: "امرأة مغربية فالصالون وحزام روزا على كرشها", fit: "cover" },
+    { src: "/images/rosa/detail.webp", label: "البوطونات", alt: "يد كتورك على البوطونة والشاشة شاعلة", fit: "cover" },
+    { src: "/images/rosa/desk.webp", label: "فالخدمة", alt: "امرأة خدامة على البيسي وحزام روزا عليها", fit: "cover" },
+    { src: "/images/rosa/problem.webp", label: "نهار بارد", alt: "امرأة ممدودة فالفراش ملفوفة فالمانطا", fit: "cover" },
+  ],
+  image: "/images/rosa/hero.webp",
+  metaDescription: "كينيدو روزا — حزام دافي بلا خيط لأسفل الكرش والظهر، كيتشارجا وكتختاري الحرارة. توصيل مجاني، والخلاص نقداً عند الباب.",
+};
+
+/**
+ * Test product (Dec 2026): thick knitted knee warmers with a velcro strap, sold as a pair. Not stocked yet.
+ * The photos are AI images made from the supplier photo. Replace them with real photos once stock arrives.
+ * Comfort wording only: warmth in the cold, no knee-pain, arthritis or medical claims.
+ * TODO before ads: confirm the wool content, whether the inside is brushed, sizes and washing, with the supplier.
+ */
+const genua: Product = {
+  slug: "kenidoux-genua",
+  nameAr: "كينيدو جينوا",
+  nameEn: "Kinédoux Genua™",
+  latinSubtitle: "Kinédoux Genua™ — Genouillères chaudes en tricot",
+  category: "دفء الركابي فالبرد",
+  cardHeading: "كينيدو جينوا — ركابيات صوفيين دافيين",
+  cardSubheading: "تريكو سميك كيغطي من فوق الركبة حتى لتحت، بشريط سكراتش كيخليه فبلاصتو. دفء للركابي فالدار وفالبرد.",
+  outcome: "ركابي دافيين فأيام البرد",
+  chips: ["تريكو سميك", "شريط سكراتش", "زوج كامل"],
+  testimonials: [],
+  painScene: "الصباح بارد، والأرض باردة، والركابي أول حاجة كتحس بالبرد. كتلبس جوج سراول وباقي ما دفيتيش.",
+  whoFor: ["اللي كيحسو بالبرد فالركابي", "الواليدين فالشتا", "اللي خدامين فبلاصة باردة"],
+  whoIcons: ["people", "people", "people"],
+  hasGuide: false,
+  howTitle: "دخل الرجل، طلعو للركبة، وسد السكراتش",
+  finalTitle: "ركابي دافيين، والشتا أخف.",
+  compareTitle: "علاش تختار كينيدو جينوا؟",
+  compareMarket: [
+    "تقاشر طوال كيطيحو وكيتجمعو تحت الركبة",
+    "جوج سراول كيضيقو عليك الحركة",
+    "شراء بلا تأكيد بالتيليفون وبلا تبديل",
+  ],
+  photos: {
+    problem: "/images/genua/cold.webp",
+    solution: "/images/genua/detail.webp",
+    how: "/images/genua/man.webp",
+    box: "/images/genua/hero.webp",
+  },
+  scarcityBadge: "توصيل مجاني بعد التأكيد · الخلاص نقداً عند الباب",
+  scarcityShort: "توصيل فابور",
+  stock: 0,
+  viewers: 0,
+  price: 149,
+  compareAt: 149,
+  crossSellPrice: 149,
+  crossSellNote: "",
+  offers: [
+    {
+      id: "genua-1",
+      title: "زوج واحد",
+      subtitle: "زوج ركابيات جينوا + التوصيل المجاني",
+      units: 1,
+      price: 149,
+      compareAt: 149,
+      badge: "توصيل مجاني",
+    },
+    {
+      id: "genua-2",
+      title: "جوج أزواج — ليك وللواليدين",
+      subtitle: "زوج ليك وزوج للواليدين. التاني بـ 109 د.م بدل 149، فنفس الكولية.",
+      units: 2,
+      price: 258,
+      compareAt: 298,
+      badge: "هدية للدار",
+      isDefault: true,
+    },
+  ],
+  bonuses: [
+    "تريكو سميك كيغطي الركبة كاملة",
+    "شريط سكراتش كيشد فوق الركبة",
+    "كيتلبس فوق البيجامة ولا تحت سروال واسع",
+    "توصيل مجاني حتى لباب الدار",
+  ],
+  kitTitle: "شنو كيجي فالكولية ديالك؟",
+  kitContents: ["جوج ركابيات (يمين وشمال) فكل زوج طلبتي", "توصيل مجاني حتى لباب الدار"],
+  heroHook: {
+    title: "الركابي ديالك كيبردو قبل كلشي؟ عطيهم الدفء اللي كيستاهلو.",
+    body: "كينيدو جينوا: زوج ركابيات من التريكو السميك، طوال، بشريط سكراتش باش يبقاو فبلاصتهم طول النهار.",
+  },
+  sections: [
+    {
+      kind: "emotional",
+      title: "البرد كيبدا من الركابي",
+      body: "فالصباح، فالليل، ولا فالخدمة فبلاصة باردة: الركابي كيبقاو تحت سروال رقيق. جينوا كتغطيهم بتريكو سميك.",
+      bullets: ["كيغطي الركبة كاملة", "فالدار وفالخدمة", "ليك وللواليدين"],
+      image: "/images/genua/cold.webp",
+    },
+    {
+      kind: "science",
+      title: "طوال، وكيبقاو فبلاصتهم",
+      body: "التريكو كيتمد على قد الرجل، من فوق الركبة حتى لتحت. والشريط ديال السكراتش كيتسد فالفوق باش ما يطيحوش.",
+      bullets: ["تريكو كيتمد", "طبقة أسمك على الركبة", "شريط سكراتش فالفوق"],
+      image: "/images/genua/detail.webp",
+    },
+    {
+      kind: "materials",
+      title: "تريكو، طبقة الركبة، وسكراتش",
+      body: "اللي كتشوف: تريكو رمادي سميك بالخطوط، طبقة أسمك على الركبة، وشريط سكراتش كحل.",
+      bullets: [],
+      cards: [
+        { title: "تريكو سميك", latin: "Tricot épais", body: "ناعم وكيتمد على قد الرجل." },
+        { title: "طبقة الركبة", latin: "Zone genou renforcée", body: "أسمك شوية على الركبة." },
+        { title: "شريط سكراتش", latin: "Bande auto-agrippante", body: "كيخلي الركابية فبلاصتها." },
+      ],
+      image: "/images/genua/hero.webp",
+    },
+  ],
+  steps: [
+    { title: "دخل الرجل", body: "دخل الرجل من الفوق، وطلع الركابية حتى تغطي الركبة كاملة." },
+    { title: "سد السكراتش", body: "سد الشريط فوق الركبة، بلا ما تزيرو بزاف." },
+    { title: "خليه معاك", body: "فالدار، فالخدمة ولا فالليل. إلا حسيتي بشي حاجة ماشي مريحة، حيدو." },
+  ],
+  stepsImage: "/images/genua/man.webp",
+  stepsImageAlt: "راجل مغربي جالس على الناموسية كيلبس ركابيات كينيدو جينوا",
+  scienceImageAlt: "التريكو وطبقة الركبة ديال كينيدو جينوا من قريب",
+  solutionAlt: "التريكو وطبقة الركبة ديال كينيدو جينوا من قريب",
+  kitImageAlt: "زوج ركابيات كينيدو جينوا الرماديين بالسكراتش",
+  comparisonOriginal: [
+    "طوال: من فوق الركبة حتى لتحت",
+    "شريط سكراتش كيخليهم فبلاصتهم",
+    "كنعيطو ليك نأكدو، كتخلص عند الباب، والتبديل فابور فـ 14 يوم",
+  ],
+  faqExtra: [
+    {
+      q: "واش كيناسب القد ديالي؟",
+      a: "التريكو كيتمد، والشريط ديال السكراتش كيتسد على القد. إلا ما ناسبكش، التبديل فابور فـ 14 يوم.",
+    },
+    {
+      q: "واش نقدر نلبسو تحت السروال؟",
+      a: "تحت سروال واسع ولا جلابة، إيه. تحت سروال ضيق يقدر يكون سميك، والأحسن فوق البيجامة فالدار.",
+    },
+    {
+      q: "واش هو زوج ولا وحدة؟",
+      a: "كل زوج فيه جوج ركابيات، وحدة لكل رجل.",
+    },
+  ],
+  honestyExtra: "إلا عندك جرح، نفخة ولا مشكل فالدورة الدموية فالرجلين، شاور الطبيب قبل ما تلبسو.",
+  crossSellPitches: {},
+  gallery: [
+    { src: "/images/genua/hero.webp", label: "الزوج", alt: "زوج ركابيات كينيدو جينوا الرماديين بالسكراتش", fit: "cover" },
+    { src: "/images/genua/sofa.webp", label: "فالدار", alt: "امرأة مغربية فالصالون لابسة ركابيات جينوا وكتقرا", fit: "cover" },
+    { src: "/images/genua/man.webp", label: "كيفاش يتلبس", alt: "راجل كيلبس ركابية جينوا فوق البيجامة", fit: "cover" },
+    { src: "/images/genua/detail.webp", label: "التريكو", alt: "التريكو وطبقة الركبة من قريب", fit: "cover" },
+    { src: "/images/genua/cold.webp", label: "الصباح البارد", alt: "امرأة جالسة حدا الشرجم فصباح بارد", fit: "cover" },
+  ],
+  image: "/images/genua/hero.webp",
+  metaDescription: "كينيدو جينوا — زوج ركابيات من التريكو السميك بشريط سكراتش، لدفء الركابي فالبرد. توصيل مجاني، والخلاص نقداً عند الباب.",
+};
+
+export const PRODUCTS: Product[] = [lumba, posta, calma, palma, talona, dorma, rosa, genua];
 export const PRODUCT_MAP: Record<string, Product> = Object.fromEntries(PRODUCTS.map((p) => [p.slug, p]));
 
 export function getProduct(slug: string): Product | undefined {
@@ -1169,6 +1464,8 @@ export function crossSellOrder(primary: ProductSlug): ProductSlug[] {
     "kenidoux-palma": ["kenidoux-lumba", "kenidoux-calma"],
     "kenidoux-talona": ["kenidoux-palma", "kenidoux-lumba"],
     "kenidoux-dorma": ["kenidoux-palma", "kenidoux-lumba"],
+    "kenidoux-rosa": ["kenidoux-genua", "kenidoux-palma"],
+    "kenidoux-genua": ["kenidoux-rosa", "kenidoux-palma"],
   };
   return matrix[primary];
 }

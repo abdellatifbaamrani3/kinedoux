@@ -22,6 +22,8 @@ export const BUMP_PAIR: Record<ProductSlug, ProductSlug> = {
   "kenidoux-palma": "kenidoux-calma",
   "kenidoux-talona": "kenidoux-palma",
   "kenidoux-dorma": "kenidoux-palma",
+  "kenidoux-rosa": "kenidoux-genua",
+  "kenidoux-genua": "kenidoux-rosa",
 };
 
 export function bumpPrice(slug: ProductSlug): number | null {

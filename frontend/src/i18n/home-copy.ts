@@ -47,6 +47,8 @@ const HOME_FR = {
         { id: "hands", label: "La nuque et les épaules après une longue journée assise" },
         { id: "heel", label: "Les talons quand je reste debout ou marche beaucoup" },
         { id: "sleep", label: "Les genoux et les hanches quand je dors sur le côté" },
+        { id: "belly", label: "J’ai envie de chaleur sur le bas du ventre" },
+        { id: "knees", label: "J’ai souvent froid aux genoux" },
       ],
     },
     q2: {
@@ -58,6 +60,8 @@ const HOME_FR = {
         { id: "grip", label: "Le soir, je veux un massage de la nuque au repos" },
         { id: "standing", label: "Toute la journée debout, au travail ou à la maison" },
         { id: "night", label: "La nuit, au lit" },
+        { id: "period", label: "Pendant les règles" },
+        { id: "cold", label: "Quand il fait froid, le matin ou en hiver" },
       ],
     },
     resultTitle: "On vous conseille de commencer par",
@@ -213,6 +217,8 @@ const HOME_EN = {
         { id: "hands", label: "The neck and shoulders after a long day of sitting" },
         { id: "heel", label: "My heels when I stand or walk a lot" },
         { id: "sleep", label: "My knees and hips when I sleep on my side" },
+        { id: "belly", label: "I want some warmth on my lower belly" },
+        { id: "knees", label: "My knees often feel cold" },
       ],
     },
     q2: {
@@ -224,6 +230,8 @@ const HOME_EN = {
         { id: "grip", label: "In the evening, I want a neck massage while I rest" },
         { id: "standing", label: "All day on my feet, at work or at home" },
         { id: "night", label: "At night, in bed" },
+        { id: "period", label: "During my period" },
+        { id: "cold", label: "In the cold, in the morning or in winter" },
       ],
     },
     resultTitle: "We suggest you start with",
@@ -397,7 +405,7 @@ const ABOUT_FR = {
       bullets: ["Un centre à Casablanca", "Un guide en darija et en français avec les produits pour le dos", "Un prix pensé pour la famille, sans promesses médicales"],
     },
     {
-      title: "Six produits, un pour chaque besoin",
+      title: "Huit produits, un pour chaque besoin",
       body: "Chaque produit fait une chose bien et complète les autres : du dos et de la posture le jour, jusqu’à la nuque, aux talons et au sommeil le soir.",
       bullets: [
         "Lumba : soutien à air pour le bas du dos, assis ou au volant.",
@@ -426,7 +434,7 @@ const ABOUT_EN = {
       bullets: ["A hub in Casablanca", "A Darija and French guide with the back products", "A family price, with no medical promises"],
     },
     {
-      title: "Six products, one for each need",
+      title: "Eight products, one for each need",
       body: "Each product does one job well and completes the others: back and posture through the day, then neck, heels and sleep in the evening.",
       bullets: [
         "Lumba: air support for the lower back, sitting or driving.",

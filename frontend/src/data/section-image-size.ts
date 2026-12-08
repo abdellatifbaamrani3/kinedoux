@@ -37,6 +37,16 @@ const SIZE: Record<string, readonly [number, number]> = {
   "/images/dorma/detail.webp": [1024, 1024],
   "/images/dorma/problem.webp": [1024, 1024],
   "/images/dorma/morning.webp": [1024, 1024],
+  "/images/rosa/hero.webp": [1024, 1024],
+  "/images/rosa/sofa.webp": [1024, 1024],
+  "/images/rosa/detail.webp": [1024, 1024],
+  "/images/rosa/desk.webp": [1024, 1024],
+  "/images/rosa/problem.webp": [1024, 1024],
+  "/images/genua/hero.webp": [1024, 1024],
+  "/images/genua/sofa.webp": [1024, 1024],
+  "/images/genua/man.webp": [1024, 1024],
+  "/images/genua/detail.webp": [1024, 1024],
+  "/images/genua/cold.webp": [1024, 1024],
 };
 
 export function sectionImageSize(src: string): { width: number; height: number } {

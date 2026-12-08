@@ -2,7 +2,7 @@ import type { Locale } from "@/i18n/locale";
 
 /** Brand-level home page copy: hero, shop-by-need tiles, ordering steps, closing band. */
 
-type NeedKey = "kenidoux-lumba" | "kenidoux-posta" | "kenidoux-calma" | "kenidoux-palma" | "kenidoux-talona" | "kenidoux-dorma";
+type NeedKey = "kenidoux-lumba" | "kenidoux-posta" | "kenidoux-calma" | "kenidoux-palma" | "kenidoux-talona" | "kenidoux-dorma" | "kenidoux-rosa" | "kenidoux-genua";
 
 export const NEED_ORDER: NeedKey[] = [
   "kenidoux-lumba",
@@ -11,6 +11,8 @@ export const NEED_ORDER: NeedKey[] = [
   "kenidoux-calma",
   "kenidoux-talona",
   "kenidoux-dorma",
+  "kenidoux-rosa",
+  "kenidoux-genua",
 ];
 
 /** Second photo per product for the needs grid, so it doesn't repeat the hero mosaic. */
@@ -21,6 +23,8 @@ export const NEED_TILE_IMAGE: Record<NeedKey, string> = {
   "kenidoux-palma": "/images/home/need-palma.webp",
   "kenidoux-talona": "/images/home/need-talona.webp",
   "kenidoux-dorma": "/images/home/need-dorma.webp",
+  "kenidoux-rosa": "/images/home/need-rosa.webp",
+  "kenidoux-genua": "/images/home/need-genua.webp",
 };
 
 type SlideCopy = { eyebrow: string; title: string; sub: string; alt: string; ctas: string[] };
@@ -88,7 +92,7 @@ const AR: Copy = {
     cta: "تسوّق حسب الحاجة",
     quizCta: "ما عرفتيش منين تبدا؟ جاوب على سؤالين",
     facts: [
-      { value: "6", label: "منتوجات للراحة اليومية" },
+      { value: "8", label: "منتوجات للراحة اليومية" },
       { value: "0 د.م", label: "مصاريف التوصيل" },
       { value: "14 يوم", label: "تبديل فابور" },
       { value: "7/7", label: "مكتب كازا، 09:00–21:00" },
@@ -107,6 +111,8 @@ const AR: Copy = {
       "kenidoux-palma": { need: "الرقبة والكتاف", when: "تدليك وأنت جالس ولا راقد" },
       "kenidoux-talona": { need: "الكعب", when: "النهار كامل واقف ولا كتمشي" },
       "kenidoux-dorma": { need: "النعاس على الجنب", when: "مخدة بين الركابي فالليل" },
+      "kenidoux-rosa": { need: "دفء الكرش", when: "حزام دافي بلا خيط، فأيام الدورة ولا البرد" },
+      "kenidoux-genua": { need: "الركابي فالبرد", when: "ركابيات صوفيين للشتا" },
     },
   },
   steps: {
@@ -167,7 +173,7 @@ const FR: Copy = {
     cta: "Acheter par besoin",
     quizCta: "Pas sûr ? Répondez à deux questions",
     facts: [
-      { value: "6", label: "produits de confort au quotidien" },
+      { value: "8", label: "produits de confort au quotidien" },
       { value: "0 DH", label: "de frais de livraison" },
       { value: "14 j", label: "d’échange offert" },
       { value: "7j/7", label: "équipe à Casa, 09:00–21:00" },
@@ -186,6 +192,8 @@ const FR: Copy = {
       "kenidoux-palma": { need: "Nuque et épaules", when: "Massage assis ou allongé" },
       "kenidoux-talona": { need: "Talons", when: "Toute la journée debout ou en marche" },
       "kenidoux-dorma": { need: "Sommeil sur le côté", when: "Un coussin entre les genoux la nuit" },
+      "kenidoux-rosa": { need: "Chaleur du ventre", when: "Une ceinture chauffante sans fil, pendant les règles ou le froid" },
+      "kenidoux-genua": { need: "Genoux au froid", when: "Des genouillères en tricot pour l’hiver" },
     },
   },
   steps: {
@@ -246,7 +254,7 @@ const EN: Copy = {
     cta: "Shop by need",
     quizCta: "Not sure? Answer two questions",
     facts: [
-      { value: "6", label: "everyday comfort products" },
+      { value: "8", label: "everyday comfort products" },
       { value: "0 DH", label: "delivery fees" },
       { value: "14 days", label: "free exchange" },
       { value: "7/7", label: "Casa team, 09:00–21:00" },
@@ -265,6 +273,8 @@ const EN: Copy = {
       "kenidoux-palma": { need: "Neck and shoulders", when: "A massage while you sit or lie down" },
       "kenidoux-talona": { need: "Heels", when: "All day standing or walking" },
       "kenidoux-dorma": { need: "Side sleeping", when: "A pillow between the knees at night" },
+      "kenidoux-rosa": { need: "Belly warmth", when: "A wireless heated belt, for your period or the cold" },
+      "kenidoux-genua": { need: "Cold knees", when: "Knitted knee warmers for winter" },
     },
   },
   steps: {

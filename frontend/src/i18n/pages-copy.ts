@@ -5,7 +5,7 @@ const AR = {
   collections: {
     kicker: "كل منتوجات كينيدو",
     title: "راحة جسمك، من الرقبة حتى الكعب.",
-    sub: "ستة منتوجات، كل واحد لحاجة. التوصيل فابور، التأكيد من الدار البيضاء، والثمن فالصفحة هو الثمن عند الباب.",
+    sub: "تمن منتوجات، كل واحد لحاجة. التوصيل فابور، التأكيد من الدار البيضاء، والثمن فالصفحة هو الثمن عند الباب.",
     cta: "شوف المنتوجات",
     needCta: "ما عرفتيش شنو تختار؟",
   },
@@ -62,7 +62,7 @@ const FR: Copy = {
   collections: {
     kicker: "Toute la gamme Kinédoux",
     title: "Le confort du corps, de la nuque au talon.",
-    sub: "Six produits, un pour chaque besoin. Livraison offerte, confirmation depuis Casablanca, et le prix affiché est celui payé à la porte.",
+    sub: "Huit produits, un pour chaque besoin. Livraison offerte, confirmation depuis Casablanca, et le prix affiché est celui payé à la porte.",
     cta: "Voir les produits",
     needCta: "Vous hésitez ?",
   },
@@ -117,7 +117,7 @@ const EN: Copy = {
   collections: {
     kicker: "The whole Kinédoux range",
     title: "Body comfort, from neck to heel.",
-    sub: "Six products, one for each need. Free delivery, confirmation from Casablanca, and the price on the page is the price at the door.",
+    sub: "Eight products, one for each need. Free delivery, confirmation from Casablanca, and the price on the page is the price at the door.",
     cta: "See the products",
     needCta: "Not sure which one?",
   },
