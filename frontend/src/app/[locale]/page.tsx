@@ -70,7 +70,7 @@ export default async function HomePage({
     },
     {
       id: "fresh",
-      image: "/images/banners/new-v5.webp",
+      image: "/images/banners/new-v6.webp",
       focus: "68% 55%",
       ...S.fresh,
       ctas: [
