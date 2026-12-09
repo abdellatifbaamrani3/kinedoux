@@ -21,10 +21,10 @@ export const NEED_TILE_IMAGE: Record<NeedKey, string> = {
   "kenidoux-posta": "/images/home/need-posta.webp",
   "kenidoux-calma": "/images/home/need-calma.webp",
   "kenidoux-palma": "/images/home/need-palma.webp",
-  "kenidoux-talona": "/images/home/need-talona.webp",
+  "kenidoux-talona": "/images/home/need-talona-v2.webp",
   "kenidoux-dorma": "/images/home/need-dorma.webp",
   "kenidoux-rosa": "/images/home/need-rosa.webp",
-  "kenidoux-genua": "/images/home/need-genua.webp",
+  "kenidoux-genua": "/images/home/need-genua-v2.webp",
 };
 
 type SlideCopy = { eyebrow: string; title: string; sub: string; alt: string; ctas: string[] };
@@ -73,8 +73,8 @@ const AR: Copy = {
     fresh: {
       eyebrow: "جديد عند كينيدو",
       title: "راحة من الصباح حتى الليل.",
-      sub: "كعبيات طالونا للنهار فالصباط، ومخدة دورما بين الركابي فالليل.",
-      alt: "امرأة مغربية ناعسة على جنبها ومخدة دورما بين ركابيها، وكعبيات طالونا فوق الطابلة",
+      sub: "طالونا على الكعب فالنهار، ومخدة دورما بين الركابي فالليل.",
+      alt: "امرأة مغربية ناعسة على جنبها ومخدة دورما بين ركابيها، وزوج طالونا الزرق فوق الطابلة",
       ctas: ["طالونا — من {talona}", "دورما — من {dorma}"],
     },
     drive: {
@@ -112,7 +112,7 @@ const AR: Copy = {
       "kenidoux-talona": { need: "الكعب", when: "النهار كامل واقف ولا كتمشي" },
       "kenidoux-dorma": { need: "النعاس على الجنب", when: "مخدة بين الركابي فالليل" },
       "kenidoux-rosa": { need: "دفء الكرش", when: "حزام دافي بلا خيط، فأيام الدورة ولا البرد" },
-      "kenidoux-genua": { need: "الركابي فالبرد", when: "ركابيات صوفيين للشتا" },
+      "kenidoux-genua": { need: "الركابي فالبرد", when: "ركابيات مبطنين بالفرو للشتا" },
     },
   },
   steps: {
@@ -154,8 +154,8 @@ const FR: Copy = {
     fresh: {
       eyebrow: "Nouveau chez Kinédoux",
       title: "Le confort du matin jusqu’au soir.",
-      sub: "Les talonnettes Talona pour la journée dans vos chaussures, et le coussin Dorma entre les genoux la nuit.",
-      alt: "Une femme marocaine allongée sur le côté, le coussin Dorma entre les genoux, les talonnettes Talona sur la table de nuit",
+      sub: "Les protège-talons Talona pour la journée, et le coussin Dorma entre les genoux la nuit.",
+      alt: "Une femme marocaine allongée sur le côté, le coussin Dorma entre les genoux, les protège-talons Talona bleus sur la table de nuit",
       ctas: ["Talona — dès {talona}", "Dorma — dès {dorma}"],
     },
     drive: {
@@ -193,7 +193,7 @@ const FR: Copy = {
       "kenidoux-talona": { need: "Talons", when: "Toute la journée debout ou en marche" },
       "kenidoux-dorma": { need: "Sommeil sur le côté", when: "Un coussin entre les genoux la nuit" },
       "kenidoux-rosa": { need: "Chaleur du ventre", when: "Une ceinture chauffante sans fil, pendant les règles ou le froid" },
-      "kenidoux-genua": { need: "Genoux au froid", when: "Des genouillères en tricot pour l’hiver" },
+      "kenidoux-genua": { need: "Genoux au froid", when: "Des genouillères doublées pour l’hiver" },
     },
   },
   steps: {
@@ -235,8 +235,8 @@ const EN: Copy = {
     fresh: {
       eyebrow: "New at Kinédoux",
       title: "Comfort from morning to night.",
-      sub: "Talona heel cups for the day in your shoes, and the Dorma pillow between your knees at night.",
-      alt: "A Moroccan woman lying on her side with the Dorma pillow between her knees, Talona heel cups on the nightstand",
+      sub: "Talona heel protectors for the day, and the Dorma pillow between your knees at night.",
+      alt: "A Moroccan woman lying on her side with the Dorma pillow between her knees, blue Talona heel protectors on the nightstand",
       ctas: ["Talona — from {talona}", "Dorma — from {dorma}"],
     },
     drive: {
@@ -274,7 +274,7 @@ const EN: Copy = {
       "kenidoux-talona": { need: "Heels", when: "All day standing or walking" },
       "kenidoux-dorma": { need: "Side sleeping", when: "A pillow between the knees at night" },
       "kenidoux-rosa": { need: "Belly warmth", when: "A wireless heated belt, for your period or the cold" },
-      "kenidoux-genua": { need: "Cold knees", when: "Knitted knee warmers for winter" },
+      "kenidoux-genua": { need: "Cold knees", when: "Fleece-lined knee warmers for winter" },
     },
   },
   steps: {

@@ -150,7 +150,7 @@ PRODUCT_SEED: list[dict] = [
         ],
     },
     {
-        # Test product (Dec 2026): silicone gel heel cups. Comfort wording only.
+        # Test product (Dec 2026): neoprene heel wraps with a silicone gel pad and velcro strap. Comfort wording only.
         "slug": "kenidoux-talona",
         "name_ar": "كينيدو طالونا",
         "name_en": "Kinédoux Talona™",
@@ -162,7 +162,7 @@ PRODUCT_SEED: list[dict] = [
             {
                 "id": "talona-1",
                 "title_ar": "زوج واحد",
-                "subtitle_ar": "جوج كعبيات طالونا + التوصيل المجاني",
+                "subtitle_ar": "زوج طالونا (يمين وشمال) + التوصيل المجاني",
                 "quantity": 1,
                 "price_mad": 129,
                 "compare_at_mad": 129,
@@ -172,9 +172,9 @@ PRODUCT_SEED: list[dict] = [
             {
                 "id": "talona-2",
                 "title_ar": "جوج أزواج — ليك وللدار",
-                "subtitle_ar": "زوج ليك وزوج لشي حد فالدار. التاني بـ 70 د.م بدل 129، فنفس الكولية.",
+                "subtitle_ar": "زوج ليك وزوج لشي حد فالدار. التاني بـ 69 د.م بدل 129، فنفس الكولية.",
                 "quantity": 2,
-                "price_mad": 199,
+                "price_mad": 198,
                 "compare_at_mad": 258,
                 "badge_ar": "هدية للدار",
                 "is_default": False,
@@ -246,13 +246,13 @@ PRODUCT_SEED: list[dict] = [
         ],
     },
     {
-        # Test product (Dec 2026): knitted knee warmers with a velcro band, sold as a pair. Comfort wording only.
+        # Test product (Dec 2026): fleece-lined knee warmers with a velcro strap, sold as a pair. Comfort wording only.
         "slug": "kenidoux-genua",
         "name_ar": "كينيدو جينوا",
         "name_en": "Kinédoux Genua™",
-        "base_price_mad": 149,
-        "compare_price_mad": 149,
-        "cross_sell_price_mad": 149,
+        "base_price_mad": 179,
+        "compare_price_mad": 179,
+        "cross_sell_price_mad": 179,
         "stock_count": 0,
         "offers_json": [
             {
@@ -260,18 +260,18 @@ PRODUCT_SEED: list[dict] = [
                 "title_ar": "زوج واحد",
                 "subtitle_ar": "زوج ركابيات جينوا + التوصيل المجاني",
                 "quantity": 1,
-                "price_mad": 149,
-                "compare_at_mad": 149,
+                "price_mad": 179,
+                "compare_at_mad": 179,
                 "badge_ar": "توصيل مجاني",
                 "is_default": True,
             },
             {
                 "id": "genua-2",
                 "title_ar": "جوج أزواج — ليك وللواليدين",
-                "subtitle_ar": "زوج ليك وزوج للواليدين. التاني بـ 109 د.م بدل 149، فنفس الكولية.",
+                "subtitle_ar": "زوج ليك وزوج للواليدين. التاني بـ 139 د.م بدل 179، فنفس الكولية.",
                 "quantity": 2,
-                "price_mad": 258,
-                "compare_at_mad": 298,
+                "price_mad": 318,
+                "compare_at_mad": 358,
                 "badge_ar": "هدية للدار",
                 "is_default": False,
             },

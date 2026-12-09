@@ -58,7 +58,7 @@ const ar: BlockCopy = {
   bundleMath: (price, was) => `الثلاثة بـ ${price} بلاصة ${was}`,
   products: {
     "kenidoux-talona": {
-      single: { name: "زوج واحد", detail: "ليك نتا · جوج كعبيات", button: "زوج واحد" },
+      single: { name: "زوج واحد", detail: "ليك نتا · يمين وشمال", button: "زوج واحد" },
       pair: {
         name: "جوج أزواج — ليك وللدار",
         button: "جوج أزواج",
@@ -145,7 +145,7 @@ const fr: BlockCopy = {
   bundleMath: (price, was) => `Les trois à ${price} au lieu de ${was}`,
   products: {
     "kenidoux-talona": {
-      single: { name: "Une paire", detail: "Pour vous · deux talonnettes", button: "une paire" },
+      single: { name: "Une paire", detail: "Pour vous · gauche et droite", button: "une paire" },
       pair: {
         name: "Deux paires — pour vous et la maison",
         button: "deux paires",
@@ -232,7 +232,7 @@ const en: BlockCopy = {
   bundleMath: (price, was) => `All three for ${price} instead of ${was}`,
   products: {
     "kenidoux-talona": {
-      single: { name: "One pair", detail: "For you · two heel cups", button: "one pair" },
+      single: { name: "One pair", detail: "For you · left and right", button: "one pair" },
       pair: {
         name: "Two pairs — for you and home",
         button: "two pairs",
