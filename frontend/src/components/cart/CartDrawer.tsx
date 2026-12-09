@@ -8,6 +8,7 @@ import { localePath } from "@/i18n/locale";
 import { money } from "@/i18n/money";
 import { localizeProduct } from "@/i18n/products-copy";
 import { uiCopy } from "@/i18n/ui";
+import { thumbImg } from "@/lib/img";
 import {
   getCrossSells,
   selectCount,
@@ -58,7 +59,7 @@ export function CartDrawer() {
               {items.map((item) => (
                 <li key={item.lineId} className="flex gap-3 rounded-xl bg-white p-3 shadow-card">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={item.image} alt="" className="h-20 w-20 rounded-lg object-cover" />
+                  <img {...thumbImg(item.image, 80)} alt="" className="h-20 w-20 rounded-lg object-cover" />
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-bold leading-5">{item.title}</p>
                     <p className="mt-1 text-sm font-bold tabular-nums text-brand">{money(item.price, locale)}</p>
@@ -92,7 +93,7 @@ export function CartDrawer() {
                   <div key={p.slug} className="flex gap-3 rounded-xl border border-leaf/50 bg-white p-3">
                     <Link href={localePath(`/products/${p.slug}`, locale)} onClick={close}>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={p.image} alt={p.nameAr} className="h-16 w-16 rounded-lg object-cover" />
+                      <img {...thumbImg(p.image, 64)} alt={p.nameAr} className="h-16 w-16 rounded-lg object-cover" />
                     </Link>
                     <div className="min-w-0 flex-1">
                       <Link href={localePath(`/products/${p.slug}`, locale)} onClick={close} className="text-sm font-bold hover:underline">

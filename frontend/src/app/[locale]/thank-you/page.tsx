@@ -15,6 +15,7 @@ import { localizeProduct } from "@/i18n/products-copy";
 import { Check, Phone, Truck } from "lucide-react";
 import { pagesCopy } from "@/i18n/pages-copy";
 import { api, type ApiOrder, type ApiOrderPublic } from "@/lib/api";
+import { thumbImg } from "@/lib/img";
 import { fireBrowserPurchase } from "@/lib/tracking";
 import { whatsappLink } from "@/lib/utils";
 import { useCartStore } from "@/store/useCartStore";
@@ -165,7 +166,7 @@ function ThankYouInner() {
                       <li key={`${item.product_slug}-${i}`} className="flex items-center gap-3">
                         {thumb ? (
                           // eslint-disable-next-line @next/next/no-img-element
-                          <img src={thumb} alt="" className="h-14 w-14 shrink-0 rounded-xl object-cover" />
+                          <img {...thumbImg(thumb, 56)} alt="" className="h-14 w-14 shrink-0 rounded-xl object-cover" />
                         ) : null}
                         <span className="min-w-0 flex-1">
                           <span className="block text-kd-secondary font-bold leading-6 text-brand-dark">{name}</span>
@@ -246,7 +247,7 @@ function ThankYouInner() {
                       <div className="flex gap-4 p-4">
                         {image ? (
                           // eslint-disable-next-line @next/next/no-img-element
-                          <img src={image} alt={title} className="h-28 w-28 shrink-0 rounded-xl object-cover" />
+                          <img {...thumbImg(image, 112)} alt={title} className="h-28 w-28 shrink-0 rounded-xl object-cover" />
                         ) : null}
                         <div className="min-w-0">
                           <h3 className="text-kd-h3 font-bold text-brand-dark">{title}</h3>

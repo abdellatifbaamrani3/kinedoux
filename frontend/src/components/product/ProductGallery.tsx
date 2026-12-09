@@ -6,6 +6,7 @@ import type { Product } from "@/data/products";
 import { GALLERY_BLUR } from "@/data/gallery-blur";
 import { useLocale } from "@/i18n/locale-context";
 import { uiCopy } from "@/i18n/ui";
+import { responsiveImg, thumbImg } from "@/lib/img";
 import { cn } from "@/lib/utils";
 
 export function ProductGallery({ product }: { product: Product }) {
@@ -76,16 +77,15 @@ export function ProductGallery({ product }: { product: Product }) {
                   <div
                     aria-hidden
                     className="pointer-events-none absolute inset-0 scale-[1.15] bg-cover bg-center blur-[24px] brightness-[.85]"
-                    style={{ backgroundImage: isReady ? `url(${img.src})` : blur ? `url("${blur}")` : undefined }}
+                    style={{ backgroundImage: isReady ? `url(${thumbImg(img.src, 64).src})` : blur ? `url("${blur}")` : undefined }}
                   />
                 ) : null}
                 {isReady ? (
                 <img
-                  src={img.src}
+                  {...responsiveImg(img.src, 1024, 1024, "(min-width: 1024px) 55vw, 100vw", 70)}
                   alt={img.alt ?? img.label}
                   width={900}
                   height={1600}
-                  sizes="(min-width: 1024px) 55vw, 100vw"
                   decoding="async"
                   fetchPriority={i === 0 ? "high" : "auto"}
                   loading="eager"

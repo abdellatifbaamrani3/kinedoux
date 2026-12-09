@@ -1,4 +1,5 @@
 import { GALLERY_BLUR } from "@/data/gallery-blur";
+import { responsiveImg } from "@/lib/img";
 import { cn } from "@/lib/utils";
 
 const SIZES = "(min-width: 1024px) 50vw, 100vw";
@@ -36,11 +37,10 @@ export function SectionImage({
       )}
     >
       <img
-        src={src}
+        {...responsiveImg(src, width, height, SIZES, 70)}
         alt={alt}
         width={width}
         height={height}
-        sizes={SIZES}
         loading="lazy"
         decoding="async"
         className={cn("kd-section-photo bg-sage", row && "kd-section-photo-row")}

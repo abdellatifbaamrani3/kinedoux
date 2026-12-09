@@ -9,6 +9,7 @@ import { localePath } from "@/i18n/locale";
 import { money } from "@/i18n/money";
 import { uiCopy } from "@/i18n/ui";
 import { api } from "@/lib/api";
+import { responsiveImg } from "@/lib/img";
 import { firePurchaseOnce } from "@/lib/confirm-order";
 import { UPSELL_SECONDS, formatClock } from "@/lib/utils";
 import { useCartStore } from "@/store/useCartStore";
@@ -86,7 +87,7 @@ export function UpsellCountdownModal() {
           <div className="mt-5 rounded-2xl border border-leaf bg-sage/60 p-4">
             {product ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={product.image} alt={offer.title_ar} className="mb-3 h-40 w-full rounded-xl object-cover" />
+              <img {...responsiveImg(product.image, 1024, 1024, "(min-width: 640px) 420px, 92vw", 70)} alt={offer.title_ar} className="mb-3 h-40 w-full rounded-xl object-cover" />
             ) : null}
             <h3 className="text-lg font-extrabold leading-7">{offer.headline_ar}</h3>
             <p className="mt-2 text-sm leading-7 text-[#24323A]">{offer.pitch_ar}</p>

@@ -4,6 +4,7 @@ import { Check, Flame, Truck, Wallet } from "lucide-react";
 
 import type { Offer, Product } from "@/data/products";
 import { useLocale } from "@/i18n/locale-context";
+import { thumbImg } from "@/lib/img";
 import { cn } from "@/lib/utils";
 import { formatOfferAmount, offerBlockCopy, offerCardView } from "./offer-card-copy";
 
@@ -74,7 +75,7 @@ export function OfferTierSelector({
                   className="kd-offer-radio"
                 />
                 <span className="relative h-16 w-16 shrink-0">
-                  <img src={thumb} alt="" width={64} height={64} className="h-16 w-16 rounded-[14px] object-cover" />
+                  <img {...thumbImg(thumb, 64)} alt="" width={64} height={64} className="h-16 w-16 rounded-[14px] object-cover" />
                   <span className="absolute -bottom-1 -start-1 flex h-6 w-6 items-center justify-center rounded-full bg-brand-dark text-kd-small font-bold leading-none text-white">
                     {card.qty}
                   </span>

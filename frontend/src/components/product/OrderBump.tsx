@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import { bumpPrice, BUMP_PAIR } from "@/data/order-upgrade";
 import { getProduct, type Product } from "@/data/products";
+import { thumbImg } from "@/lib/img";
 import { formatOfferAmount } from "./offer-card-copy";
 
 /**
@@ -26,7 +27,7 @@ export function OrderBump({ product }: { product: Product }) {
         className="mt-1 h-5 w-5 shrink-0 accent-[#128C7E]"
       />
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={thumb} alt="" className="h-16 w-16 shrink-0 rounded-xl object-cover" />
+      <img {...thumbImg(thumb, 64)} alt="" className="h-16 w-16 shrink-0 rounded-xl object-cover" />
       <span>
         <span className="block text-kd-secondary font-bold text-brand-dark">
           زيد {extra.nameAr} مع نفس الكولية بـ {formatOfferAmount(price)} درهم
